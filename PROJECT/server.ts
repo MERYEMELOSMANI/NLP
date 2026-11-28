@@ -187,7 +187,6 @@ Return only one JSON object with exactly these string keys: managerSummary, root
           contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 2000)}\n"""`,
           config: {
             systemInstruction,
-            thinkingConfig: { thinkingBudget: 0 },
             maxOutputTokens: 400,
             responseMimeType: "application/json",
             responseSchema: {
