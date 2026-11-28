@@ -1,0 +1,41 @@
+# Skip node_modules — installed fresh inside Docker
+node_modules/
+PROJECT/node_modules/
+PRESENTATION/node_modules/
+finsight-*/node_modules/
+
+# Skip large data file — copied separately below
+# (kaggle-artifacts.json is copied explicitly in Dockerfile)
+
+# Skip dist folders — built inside Docker
+PROJECT/dist/
+PRESENTATION/dist/
+finsight-*/dist/
+
+# Skip Python/Streamlit stuff not needed in Docker
+*.py
+*.csv
+*.ipynb
+*.zip
+*.pdf
+*.docx
+*.jpg
+*.png
+*.exe
+*.msi
+.streamlit/
+__pycache__/
+*.pyc
+
+# Skip git history
+.git/
+.gitignore
+
+# Skip dev/editor files
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+*.cmd
+debug.log

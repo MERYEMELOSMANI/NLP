@@ -3,8 +3,8 @@ nixPkgs = ["nodejs_20", "npm"]
 
 [phases.install]
 cmds = [
-  "cd PROJECT && npm install --include=dev",
-  "cd PRESENTATION && npm install --include=dev"
+  "cd PROJECT && npm ci --include=dev",
+  "cd PRESENTATION && npm ci --include=dev"
 ]
 
 [phases.build]

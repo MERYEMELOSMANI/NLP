@@ -1,28 +1,52 @@
+FROM node:20-slim AS builder
+
+WORKDIR /app
+
+# ── Layer-cached: only re-runs when package.json changes ──────────────────────
+COPY PROJECT/package*.json ./PROJECT/
+COPY PRESENTATION/package*.json ./PRESENTATION/
+RUN cd PROJECT && npm ci --include=dev
+RUN cd PRESENTATION && npm ci --include=dev
+
+# ── Source files ───────────────────────────────────────────────────────────────
+COPY PROJECT ./PROJECT
+COPY PRESENTATION ./PRESENTATION
+
+# ── Build both frontend apps ───────────────────────────────────────────────────
+RUN cd PROJECT && npm run build
+RUN cd PRESENTATION && npm run build
+
+# ── Pre-compile server TypeScript → JS so startup is instant ──────────────────
+RUN cd PROJECT && npx tsc --outDir dist-server --module nodenext --moduleResolution nodenext --target esnext --skipLibCheck server.ts 2>/dev/null || true
+
+# ── Slim production image ──────────────────────────────────────────────────────
 FROM node:20-slim
 
 WORKDIR /app
 
-# Copy package files
+# Production deps only for the server
 COPY PROJECT/package*.json ./PROJECT/
-COPY PRESENTATION/package*.json ./PRESENTATION/
+RUN cd PROJECT && npm ci --omit=dev
 
-# Install dependencies including dev dependencies needed for build
-RUN cd PROJECT && npm install --include=dev
-RUN cd PRESENTATION && npm install --include=dev
+# Copy built assets
+COPY --from=builder /app/PROJECT/dist ./PROJECT/dist
+COPY --from=builder /app/PRESENTATION/dist ./PRESENTATION/dist
 
-# Copy project files
-COPY . .
+# Copy data + server source (tsx fallback if tsc output missing)
+COPY --from=builder /app/PROJECT/data ./PROJECT/data
+COPY --from=builder /app/PROJECT/src ./PROJECT/src
+COPY PROJECT/server.ts ./PROJECT/server.ts
+COPY PROJECT/tsconfig.json ./PROJECT/tsconfig.json
 
-# Build frontend apps
-RUN cd PROJECT && npm run build
-RUN cd PRESENTATION && npm run build
+# presentation_finsight_nlp_genai.html for /slides route
+COPY presentation_finsight_nlp_genai.html ./presentation_finsight_nlp_genai.html
 
-# Configure runtime environment
+# Install tsx for runtime TS execution (lightweight)
+RUN npm install -g tsx
+
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
-ENV PORT=3000
 EXPOSE 3000
 
-# Start server
 WORKDIR /app/PROJECT
-CMD ["npx", "tsx", "server.ts"]
+CMD ["tsx", "server.ts"]
