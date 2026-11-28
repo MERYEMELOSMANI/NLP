@@ -184,11 +184,11 @@ Return only one JSON object with exactly these string keys: managerSummary, root
       const response = await callGeminiWithRetry(() =>
         ai.models.generateContent({
           model: MODEL_NAME,
-          contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 6000)}\n"""`,
+          contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 2000)}\n"""`,
           config: {
             systemInstruction,
-            thinkingConfig: undefined,
-            maxOutputTokens: 500,
+            thinkingConfig: { thinkingBudget: 0 },
+            maxOutputTokens: 400,
             responseMimeType: "application/json",
             responseSchema: {
               type: Type.OBJECT,
