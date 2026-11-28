@@ -228,28 +228,28 @@ Return only one JSON object with exactly these string keys: managerSummary, root
 
   if (process.env.NODE_ENV === "production") {
     const distPath = path.resolve(__dirname, "dist");
-    app.use("/demo", express.static(distPath));
-    app.get("/demo/*", (_req, res) => res.sendFile(path.join(distPath, "index.html")));
-    
-    // Serve standalone HTML presentation
+
+    // Serve the interactive presentation at /presentation
+    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
+    if (existsSync(deckPath)) {
+      app.use("/presentation", express.static(deckPath));
+      app.get("/presentation/*", (_req, res) => {
+        res.sendFile(path.join(deckPath, "index.html"));
+      });
+    }
+
+    // Serve standalone HTML deck at /slides
     const htmlDeckPath = path.resolve(__dirname, "../presentation_finsight_nlp_genai.html");
     app.get("/slides", (_req, res) => {
       if (existsSync(htmlDeckPath)) return res.sendFile(htmlDeckPath);
       res.redirect("/");
     });
 
-    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
-    if (existsSync(deckPath)) {
-      app.use(express.static(deckPath));
-      app.get("*", (_req, res) => {
-        res.sendFile(path.join(deckPath, "index.html"));
-      });
-    } else {
-      app.use(express.static(distPath));
-      app.get("*", (_req, res) => {
-        res.sendFile(path.join(distPath, "index.html"));
-      });
-    }
+    // Root "/" serves the PROJECT app (FinSight Analytics dashboard)
+    app.use(express.static(distPath));
+    app.get("*", (_req, res) => {
+      res.sendFile(path.join(distPath, "index.html"));
+    });
   } else {
     const hmrDisabled = process.env.DISABLE_HMR === "true";
     const { createServer: createViteServer } = await import("vite");
