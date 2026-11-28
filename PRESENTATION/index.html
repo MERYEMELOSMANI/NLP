@@ -3,30 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinSight Analytics · Soutenance Master IASDO</title>
+    <meta name="theme-color" content="#0d0d14" />
+    <title>FinSight — NLP bancaire &amp; IA générative</title>
     <meta
       name="description"
-      content="Présentation interactive de soutenance Master IASDO : routage supervisé des réclamations CFPB par Linear SVM et génération structurée via Gemini API."
+      content="Présentation interactive Master IASDO : routage de réclamations bancaires par TF-IDF, Linear SVM et génération de réponses assistée par Gemini."
     />
-    <meta property="og:title" content="FinSight Analytics · Soutenance Master IASDO" />
+    <meta property="og:title" content="FinSight — NLP bancaire & IA générative" />
     <meta
       property="og:description"
-      content="Présentation interactive de soutenance Master IASDO : routage supervisé des réclamations CFPB par Linear SVM et génération structurée via Gemini API."
+      content="Présentation interactive Master IASDO : routage de réclamations bancaires par TF-IDF, Linear SVM et génération de réponses assistée par Gemini."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[#E8EEF4] text-[#0A1628] antialiased selection:bg-[#0D9488]/20 selection:text-[#0A1628]">
+  <body>
     <div id="root"></div>
-    <script>
-      if (location.protocol === 'file:') {
-        document.getElementById('root').innerHTML =
-          '<main style="max-width:42rem;margin:16vh auto;padding:2rem;border-top:4px solid #233fb4;color:#182126;font:1.2rem/1.55 system-ui">' +
-          '<strong style="color:#233fb4">FinSight.</strong><h1 style="font:3rem Georgia">Ouvrir la soutenance</h1>' +
-          '<p>Dans le dossier parent, double-cliquez sur <b>Lancer la soutenance.cmd</b>. La présentation et la démo BankPulse s’ouvriront dans votre navigateur.</p>' +
-          '<p>Gardez la fenêtre de lancement ouverte pendant votre passage.</p></main>';
-      }
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

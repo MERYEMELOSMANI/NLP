@@ -1,496 +1,303 @@
-export interface ChapterMeta {
-  id: string;
-  number: string;
-  shortLabel: string;
-  title: string;
-  subtitle: string;
-  startSlideIndex: number;
-}
-
-export interface ProductDistributionItem {
-  id: string;
-  labelFr: string;
-  labelEn: string;
-  sharePct: number;
-  exactSharePct: number;
-  rawCount: number;
-  sampleCount: number;
-  testCount: number;
-  precision: number;
-  recall: number;
-  f1: number;
-  medianWords: number;
-  q75Words: number;
-  color: string;
-}
-
-export interface DataScienceStep {
-  number: string;
-  label: string;
-  summary: string;
-  rationale: string;
-  targetPage: number;
-}
-
-export const PRODUCT_PALETTE = {
-  debt: '#63E2BA',
-  mortgage: '#6AB8FF',
-  account: '#B9A0FF',
-  'credit-report': '#FFB47F',
-  'credit-card': '#FF7E9E',
-} as const;
-
-export const ANNUAL_COMPLAINTS_APPROX = [
-  {year: '2015', count: 1380, label: '~ 1 380'},
-  {year: '2016', count: 1830, label: '~ 1 830'},
-  {year: '2017', count: 1860, label: '~ 1 860'},
-  {year: '2018', count: 1800, label: '~ 1 800'},
-  {year: '2019', count: 1660, label: '~ 1 660'},
-  {year: '2020', count: 1870, label: '~ 1 870'},
-  {year: '2021', count: 2300, label: '~ 2 300'},
-  {year: '2022', count: 2410, label: '≈ 2 400'},
-  {year: '2023', count: 4920, label: '~ 4 900'},
-] as const;
-
-export const DATA_SCIENCE_STEPS: DataScienceStep[] = [
-  {
-    number: '01',
-    label: 'Cadrer',
-    summary: 'Définir le besoin métier et la catégorie à prédire.',
-    rationale: 'Le routage aide le conseiller sans décider à sa place.',
-    targetPage: 1,
-  },
-  {
-    number: '02',
-    label: 'Collecter',
-    summary: 'Contrôler la qualité des plaintes publiques du CFPB.',
-    rationale: 'La lecture par blocs permet de traiter le CSV de 3,08 Go.',
-    targetPage: 5,
-  },
-  {
-    number: '03',
-    label: 'Explorer',
-    summary: 'Mesurer les récits manquants, les catégories et leur longueur.',
-    rationale: 'Le ratio de 8,6:1 impose d’évaluer chaque catégorie.',
-    targetPage: 8,
-  },
-  {
-    number: '04',
-    label: 'Préparer',
-    summary: 'Nettoyer, vectoriser et séparer les données.',
-    rationale: 'Les bigrammes gardent le contexte; le split est stratifié.',
-    targetPage: 10,
-  },
-  {
-    number: '05',
-    label: 'Modéliser',
-    summary: 'Comparer Naive Bayes, régression logistique et SVM.',
-    rationale: 'Pondération balanced et F1 macro pour les catégories rares.',
-    targetPage: 13,
-  },
-  {
-    number: '06',
-    label: 'Évaluer',
-    summary: 'Mesurer les scores et les erreurs, puis présenter la démo.',
-    rationale: 'SVM retenu; les décisions et brouillons restent revus par un humain.',
-    targetPage: 14,
-  },
-];
-
-export interface ConfusionCell {
-  actualIndex: number;
-  predictedIndex: number;
-  count: number;
-  note: string;
-}
-
-export interface ModelBenchmark {
-  id: string;
-  name: string;
-  principle: string;
-  setting: string;
-  accuracyPct: number;
-  weightedF1: number;
-  macroF1: number;
-  isWinner?: boolean;
-  rationale: string;
-}
+export type SlideTheme = 'dark' | 'light' | 'lilac';
 
 export interface SlideMeta {
   id: string;
-  chapterId: string;
-  chapterLabel: string;
-  title: string;
-  oralNotes: string[];
+  index: number;
+  name: string;
+  stepTag: string;
+  theme: SlideTheme;
 }
 
-export const CHAPTERS: ChapterMeta[] = [
+export const SLIDES_META: readonly SlideMeta[] = [
+  { id: 'cover', index: 0, name: 'Couverture', stepTag: 'Introduction', theme: 'dark' },
+  { id: 'plan', index: 1, name: 'Plan du projet', stepTag: 'Plan en 6 étapes', theme: 'dark' },
+  { id: 'problem', index: 2, name: 'Problème & DAB', stepTag: 'Étape 01 / 06', theme: 'dark' },
+  { id: 'architecture', index: 3, name: 'Deux IA (SVM + Gemini)', stepTag: 'Étape 01 / 06', theme: 'dark' },
+  { id: 'corpus', index: 4, name: 'Données CFPB', stepTag: 'Étape 02 / 06', theme: 'light' },
+  { id: 'cleaning', index: 5, name: 'Nettoyage (Code Live)', stepTag: 'Étape 03 / 06', theme: 'dark' },
+  { id: 'eda', index: 6, name: 'Exploration (EDA)', stepTag: 'Étape 04 / 06', theme: 'lilac' },
+  { id: 'modeling', index: 7, name: 'TF-IDF & SVM (Code Live)', stepTag: 'Étape 05 / 06', theme: 'dark' },
+  { id: 'benchmark', index: 8, name: 'Comparaison Modèles', stepTag: 'Étape 05 / 06', theme: 'light' },
+  { id: 'matrix', index: 9, name: 'Tableau des Erreurs', stepTag: 'Étape 05 / 06', theme: 'dark' },
+  { id: 'gemini', index: 10, name: 'Gemini (Code Live)', stepTag: 'Étape 06 / 06', theme: 'dark' },
+  { id: 'deploy', index: 11, name: 'Mise en ligne', stepTag: 'Étape 06 / 06', theme: 'light' },
+  { id: 'outro', index: 12, name: 'Conclusion', stepTag: 'Conclusion', theme: 'dark' },
+] as const;
+
+export interface PlanStep {
+  num: string;
+  title: string;
+  whatWeDid: string;
+  targetSlideIndex: number;
+  targetSlideLabel: string;
+  keyStat: string;
+}
+
+export const PLAN_STEPS: readonly PlanStep[] = [
   {
-    id: 'intro',
-    number: '01',
-    shortLabel: 'Intro',
-    title: 'Problème métier & Pourquoi l’IA',
-    subtitle: 'Du SMS client non traité au besoin d’un routage et d’une rédaction assistés',
-    startSlideIndex: 2,
+    num: '01',
+    title: 'Le problème & les 2 IA',
+    whatWeDid: 'Trier les plaintes vite avec SVM, puis rédiger avec Gemini.',
+    targetSlideIndex: 2,
+    targetSlideLabel: 'Problème & DAB',
+    keyStat: '5 services · < 5 ms',
   },
   {
-    id: 'process-data',
-    number: '02',
-    shortLabel: 'Données',
-    title: 'Processus, CFPB, Chronologie & Protection',
-    subtitle: 'Source Kaggle (3,08 Go), timeline 2022–2023 et sécurité des données clients',
-    startSlideIndex: 4,
+    num: '02',
+    title: 'Les données CFPB',
+    whatWeDid: 'Garder 486 416 vrais textes puis tirer 20 000 exemples.',
+    targetSlideIndex: 4,
+    targetSlideLabel: 'Données CFPB',
+    keyStat: '3,08 Go → 486 416',
   },
   {
-    id: 'eda',
-    number: '03',
-    shortLabel: 'EDA',
-    title: 'Investigation exploratoire (EDA)',
-    subtitle: 'Déséquilibre des 5 classes, envolée annuelle et distribution des longueurs',
-    startSlideIndex: 6,
+    num: '03',
+    title: 'Le nettoyage Python',
+    whatWeDid: 'Enlever les XXXX, les symboles et les 31 textes trop courts.',
+    targetSlideIndex: 5,
+    targetSlideLabel: 'Code Live',
+    keyStat: '19 969 textes',
   },
   {
-    id: 'cleaning-split',
-    number: '04',
-    shortLabel: 'Traitement',
-    title: 'Nettoyage, TF-IDF & Séparation 80/20',
-    subtitle: 'Double prétraitement, filtre post-EDA et découpage stratifié anti-fuite',
-    startSlideIndex: 7,
+    num: '04',
+    title: "L'exploration (EDA)",
+    whatWeDid: 'Voir le déséquilibre 9:1, le pic ×2 en 2023 et 134 mots.',
+    targetSlideIndex: 6,
+    targetSlideLabel: 'Graphiques EDA',
+    keyStat: '2022 → 2023 : ×2',
   },
   {
-    id: 'models',
-    number: '05',
-    shortLabel: 'Modèles',
-    title: 'Modèles NLP, Justification & Résultats',
-    subtitle: 'Naive Bayes vs Régression Logistique vs Linear SVM (89,73 % sur 3 994 tests)',
-    startSlideIndex: 9,
+    num: '05',
+    title: 'TF-IDF & Linear SVM',
+    whatWeDid: 'Transformer les mots en chiffres et battre les 2 autres modèles.',
+    targetSlideIndex: 7,
+    targetSlideLabel: 'Code Live & Tests',
+    keyStat: '89,73 % · F1 0,8515',
   },
   {
-    id: 'errors',
-    number: '06',
-    shortLabel: 'Erreurs',
-    title: 'Analyse des erreurs & Classe Carte',
-    subtitle: 'Matrice de confusion 5×5 et zoom sur les 207 dossiers Carte de crédit',
-    startSlideIndex: 10,
-  },
-  {
-    id: 'genai-conclusion',
-    number: '07',
-    shortLabel: 'IA & App',
-    title: 'NLP + IA Générative, BankPulse & Conclusion',
-    subtitle: 'Transformer & Gemini JSON, cas SMS en production, garde-fous et audit',
-    startSlideIndex: 12,
+    num: '06',
+    title: 'Gemini & Mise en ligne',
+    whatWeDid: 'Créer la réponse avec bascule auto et publier sur Streamlit.',
+    targetSlideIndex: 10,
+    targetSlideLabel: 'Gemini & Cloud',
+    keyStat: 'En ligne',
   },
 ];
 
-export const SLIDES: SlideMeta[] = [
+export const ATM_SCENARIOS: readonly {
+  id: string;
+  label: string;
+  cardTag: string;
+  complaint: string;
+}[] = [
   {
-    id: 'cover',
-    chapterId: 'cover',
-    chapterLabel: 'Master IASDO · Science des données',
-    title: 'FinSight Analytics',
-    oralNotes: [
-      'Projet FinSight Analytics réalisé dans le cadre du Master IASDO (NLP et Deep Learning), encadré par Pr. Haloui.',
-      'Objectif : combiner un classifieur NLP supervisé rapide et reproductible avec une brique générative Gemini sous contrôle humain.',
-    ],
+    id: 'atm',
+    label: 'Retrait DAB non reçu',
+    cardTag: 'CARTE DÉBIT ··· 4829',
+    complaint: 'The ATM debited my account, but I never received the cash.',
   },
-  {
-    id: 'toc',
-    chapterId: 'cover',
-    chapterLabel: 'Architecture de la soutenance',
-    title: 'Plan logique de la démarche scientifique',
-    oralNotes: [
-      'La soutenance suit le cycle complet d’un projet Data & IA : problématique métier, collecte et protection des données, EDA, préparation, modélisation comparative, analyse d’erreurs et déploiement génératif.',
-    ],
-  },
-  {
-    id: 'problem',
-    chapterId: 'intro',
-    chapterLabel: '01 · Introduction — Le problème métier',
-    title: 'Quand une plainte client attend plus de 45 jours.',
-    oralNotes: [
-      'Un client rapporte être relancé par SMS par Wakefield Associates pour une dette médicale malgré une demande écrite envoyée depuis plus de 45 jours.',
-      'Sans outil automatique, des milliers de récits libres en anglais doivent être lus, orientés vers le bon département puis résumés manuellement.',
-    ],
-  },
-  {
-    id: 'why-ai',
-    chapterId: 'intro',
-    chapterLabel: '01 · Introduction — Pourquoi l’IA',
-    title: 'Pourquoi combiner NLP supervisé et IA générative ?',
-    oralNotes: [
-      'Des règles par mots-clés échouent sur les recouvrements lexicaux (ex. « credit card » vs « credit report »).',
-      'Le SVM classe vite et de façon déterministe parmi 5 produits, tandis que Gemini synthétise le récit brut et prépare un brouillon vérifiable par l’humain.',
-    ],
-  },
-  {
-    id: 'process-timeline',
-    chapterId: 'process-data',
-    chapterLabel: '02 · Processus, Source CFPB & Chronologie',
-    title: 'De 3,08 Go de plaintes CFPB au guichet décisionnel.',
-    oralNotes: [
-      'Données publiques du CFPB téléchargées via Kaggle : 3,08 Go lus en streaming par blocs (chunksize=250 000) sur 6 colonnes clés.',
-      'Un audit initial sur 200 000 lignes révèle 182 270 récits vides (91,1 %) et 336 États manquants : après filtrage sur 5 produits et déduplication, 486 416 récits valides subsistent.',
-    ],
-  },
-  {
-    id: 'data-protection',
-    chapterId: 'process-data',
-    chapterLabel: '02 · Protection des données & Gouvernance',
-    title: 'Comment les données des clients sont protégées.',
-    oralNotes: [
-      'Le CFPB applique un masquage XXXX sur les informations nominatives (identités, comptes, téléphones) ; côté notebook, les États absents sont normalisés en "Unknown".',
-      'Côté application : clé GEMINI_API_KEY chargée par variable d’environnement, bascule Flash automatique (2.5-flash → flash-latest → flash-lite-latest) et validation humaine obligatoire.',
-    ],
-  },
-  {
-    id: 'eda-investigation',
-    chapterId: 'eda',
-    chapterLabel: '03 · Investigation des données (EDA)',
-    title: 'Déséquilibre 9:1 et récits jusqu’à 4 906 mots.',
-    oralNotes: [
-      'Le recouvrement domine à 44,67 % (8 933 / 20 000) contre 5,19 % pour la carte de crédit (1 038 / 20 000) : une métrique globale seule masquerait les échecs sur les classes rares.',
-      'Distribution des longueurs : Q1 = 70 mots, médiane = 134, Q3 = 246, moyenne = 199,82 mots, écart-type = 234,20 mots et maximum = 4 906 mots.',
-    ],
-  },
-  {
-    id: 'cleaning-treatment',
-    chapterId: 'cleaning-split',
-    chapterLabel: '04 · Nettoyage & Double Traitement',
-    title: 'Un récit nettoyé pour le SVM, brut pour Gemini.',
-    oralNotes: [
-      'La fonction clean_text supprime les masques x{2,} puis toute ponctuation/chiffre ([^a-z\\s]), comme sur le cas Capital One (df.iloc[0]).',
-      'L’EDA révèle un minimum à 0 mot après retrait des masques : le filtre word_count >= 5 retire 31 lignes vides pour aboutir à 19 969 dossiers propres.',
-    ],
-  },
-  {
-    id: 'tfidf-split',
-    chapterId: 'cleaning-split',
-    chapterLabel: '04 · Vectorisation TF-IDF & Split 80/20',
-    title: 'Bigrammes TF-IDF et séparation stricte sans fuite.',
-    oralNotes: [
-      'TF-IDF avec max_features=15000, ngram_range=(1, 2) et stop_words="english" permet de distinguer « credit card » de « credit report ».',
-      'Split stratifié 80/20 (random_state=42) : 15 975 textes pour fit_transform(X_train) et 3 994 pour transform(X_test), sans fuite du vocabulaire test.',
-    ],
-  },
-  {
-    id: 'models-results',
-    chapterId: 'models',
-    chapterLabel: '05 · Modèles appliqués, Choix & Résultats',
-    title: 'Pourquoi Linear SVM équilibré s’impose à 89,73 %.',
-    oralNotes: [
-      'Sur des vecteurs TF-IDF creux de 15 000 dimensions, les modèles linéaires à pondération balanced pénalisent les erreurs sur les classes rares.',
-      'LinearSVC atteint 89,73 % d’exactitude (3 584 / 3 994) et 0,8515 de F1 macro, devant la Régression Logistique (0,8466) et Naive Bayes (0,7050).',
-    ],
-  },
-  {
-    id: 'confusion-matrix',
-    chapterId: 'errors',
-    chapterLabel: '06 · Analyse détaillée des résultats',
-    title: 'Où se trompe le SVM ? Lecture de la matrice 5×5.',
-    oralNotes: [
-      'L’Immobilier (F1 0,94) et le Recouvrement (F1 0,92) sont très bien isolés sur la matrice Seaborn générée dans le notebook.',
-      'Les deux principales confusions croisées concernent Dossier de crédit ↔ Recouvrement (53 et 54 dossiers) car un litige de dette évoque souvent son impact sur le rapport de crédit.',
-    ],
-  },
-  {
-    id: 'credit-card-deepdive',
-    chapterId: 'errors',
-    chapterLabel: '06 · Focus classe minoritaire',
-    title: 'Pourquoi la « Carte de crédit » plafonne à 0,68 de rappel.',
-    oralNotes: [
-      'Sur 207 dossiers « Carte » en test, 141 sont bien routés (68,1 %), tandis que 31 partent vers les Comptes et 25 vers le Recouvrement.',
-      'Ce recul s’explique à la fois par la rareté de la classe (5,19 %) et le vocabulaire partagé (frais/retraits bancaires ou relances d’impayés).',
-    ],
-  },
-  {
-    id: 'nlp-vs-genai',
-    chapterId: 'genai-conclusion',
-    chapterLabel: '07 · NLP Classique & IA Générative',
-    title: 'Frontière linéaire vs Auto-attention et bascule Gemini.',
-    oralNotes: [
-      'Dans le notebook, call_gemini_with_fallback() découvre les modèles Flash et bascule automatiquement (2.5-flash 404 → flash-latest 503 → flash-lite-latest OK).',
-      'Sur le cas Wakefield Associates (X_test.iloc[0]), Gemini détecte un risque réglementaire FDCPA élevé et prépare une fiche en 4 sections avant son intégration à BankPulse (React + Express).',
-    ],
-  },
-  {
-    id: 'bankpulse-demo',
-    chapterId: 'genai-conclusion',
-    chapterLabel: '07 · Démonstration',
-    title: 'Le dossier Wakefield',
-    oralNotes: [
-      'Montrer les trois étapes du dossier, puis ouvrir BankPulse.',
-      'Le score de 89,73 % appartient au SVM évalué dans le notebook. BankPulse illustre le routage avec des mots-clés pondérés.',
-    ],
-  },
-  {
-    id: 'conclusion-audit',
-    chapterId: 'genai-conclusion',
-    chapterLabel: '07 · Conclusion & Perspectives d’audit',
-    title: 'Ce qui est mesuré aujourd’hui. Ce qu’il faut auditer demain.',
-    oralNotes: [
-      'Acquis mesurés : routage fiable à 89,73 % sur 3 994 dossiers test, architecture reproductible sans fuite, et démonstration locale avec BankPulse.',
-      'Prochaine étape : auditer systématiquement les sorties Gemini sur un lot multi-produits (omissions, faits ajoutés, engagements non confirmés, propagation d’erreur SVM → LLM).',
-    ],
-  },
-];
-
-export const PRODUCT_METRICS: ProductDistributionItem[] = [
   {
     id: 'debt',
-    labelFr: 'Recouvrement',
-    labelEn: 'Debt collection',
-    sharePct: 45,
-    exactSharePct: 44.67,
-    rawCount: 217261,
-    sampleCount: 8933,
-    testCount: 1784,
-    precision: 0.93,
-    recall: 0.91,
-    f1: 0.92,
-    medianWords: 118,
-    q75Words: 212,
-    color: PRODUCT_PALETTE.debt,
+    label: 'Recouvrement (FDCPA)',
+    cardTag: 'DOSSIER ··· 7752',
+    complaint:
+      'Wakefield Associates keeps contacting me by SMS about a medical debt even though I sent a written debt verification request by certified mail over 45 days ago and never received a response.',
   },
   {
     id: 'mortgage',
-    labelFr: 'Crédit immobilier',
-    labelEn: 'Mortgage',
-    sharePct: 23,
-    exactSharePct: 22.97,
-    rawCount: 111721,
-    sampleCount: 4594,
-    testCount: 919,
-    precision: 0.93,
-    recall: 0.94,
-    f1: 0.94,
-    medianWords: 185,
-    q75Words: 318,
-    color: PRODUCT_PALETTE.mortgage,
+    label: 'Prêt immobilier',
+    cardTag: 'PRÊT IMMO ··· 3371',
+    complaint:
+      'My mortgage servicer increased my monthly escrow payment by $400 without explanation and applied my last two payments to suspense instead of principal and interest.',
   },
   {
-    id: 'account',
-    labelFr: 'Compte bancaire',
-    labelEn: 'Checking or savings account',
-    sharePct: 17,
-    exactSharePct: 17.28,
-    rawCount: 84033,
-    sampleCount: 3455,
-    testCount: 690,
-    precision: 0.88,
-    recall: 0.93,
-    f1: 0.90,
-    medianWords: 142,
-    q75Words: 256,
-    color: PRODUCT_PALETTE.account,
+    id: 'card',
+    label: 'Fraude carte',
+    cardTag: 'CARTE CRÉDIT ··· 9104',
+    complaint:
+      'Someone opened two fraudulent credit card accounts under my name and address. I reported the identity theft to the bank three weeks ago, yet late fees are still being charged.',
   },
   {
-    id: 'credit-report',
-    labelFr: 'Dossier de crédit',
-    labelEn: 'Credit reporting',
-    sharePct: 10,
-    exactSharePct: 9.90,
-    rawCount: 48162,
-    sampleCount: 1980,
-    testCount: 394,
-    precision: 0.81,
-    recall: 0.80,
-    f1: 0.81,
-    medianWords: 112,
-    q75Words: 204,
-    color: PRODUCT_PALETTE['credit-report'],
-  },
-  {
-    id: 'credit-card',
-    labelFr: 'Carte de crédit',
-    labelEn: 'Credit card',
-    sharePct: 5,
-    exactSharePct: 5.19,
-    rawCount: 25239,
-    sampleCount: 1038,
-    testCount: 207,
-    precision: 0.71,
-    recall: 0.68,
-    f1: 0.69,
-    medianWords: 136,
-    q75Words: 245,
-    color: PRODUCT_PALETTE['credit-card'],
+    id: 'report',
+    label: 'Rapport de crédit',
+    cardTag: 'SCORE CRÉDIT ··· 1180',
+    complaint:
+      'Equifax and Experian credit report shows an inaccurate hard inquiry that I never authorized.',
   },
 ];
 
-export const CONFUSION_LABELS = [
-  'Compte',
-  'Carte',
-  'Dossier crédit',
-  'Recouvrement',
-  'Immobilier',
+export const ARCHITECTURE_NODES: readonly {
+  id: number;
+  step: string;
+  title: string;
+  short: string;
+  latencyLabel: string;
+  costLabel: string;
+  whatWeDid: string;
+  exampleOutput: string;
+}[] = [
+  {
+    id: 0,
+    step: '1 · PREPARER',
+    title: 'TF-IDF (1, 2)',
+    short: 'Mots → Chiffres',
+    latencyLabel: '< 1 ms',
+    costLabel: 'Gratuit',
+    whatWeDid: 'On compte les mots importants et les paires de mots.',
+    exampleOutput: 'atm (0,58) · debited (0,44) · cash (0,41)',
+  },
+  {
+    id: 1,
+    step: '2 · TRIER',
+    title: 'Linear SVM',
+    short: 'Choix du service',
+    latencyLabel: '< 5 ms',
+    costLabel: '0 € / message',
+    whatWeDid: 'Le modèle trie le message vers 1 des 5 services bancaires.',
+    exampleOutput: 'Checking or savings account (F1 = 0,90)',
+  },
+  {
+    id: 2,
+    step: '3 · RÉDIGER',
+    title: 'Google Gemini',
+    short: 'Résumé + Réponse',
+    latencyLabel: '~1 200 ms',
+    costLabel: 'Bascule auto',
+    whatWeDid: 'Gemini écrit le résumé, la cause, l’urgence et l’e-mail.',
+    exampleOutput: 'Résumé FR · Cause · Urgence Élevée · E-mail',
+  },
+];
+
+export const CLEANING_PRESETS: readonly {
+  label: string;
+  text: string;
+}[] = [
+  {
+    label: 'Texte court (< 5 mots)',
+    text: 'On XX/XX/2023, XXXX Bank charged $400.00!!',
+  },
+  {
+    label: 'Frais de retard (Gardé)',
+    text: 'XXXX Bank charged me $40.00 on XX/XX/2023 for a late payment!',
+  },
+  {
+    label: 'Retrait DAB (Gardé)',
+    text: 'On XX/XX/2023 the ATM debited $300.00 from checking XXXX, no cash!',
+  },
+];
+
+export const EDA_YEARS: readonly {
+  year: number;
+  count: number;
+  note: string;
+}[] = [
+  { year: 2015, count: 1380, note: 'Début série' },
+  { year: 2016, count: 1810, note: '+31,2 %' },
+  { year: 2017, count: 1855, note: 'Stable' },
+  { year: 2018, count: 1795, note: 'Légère baisse' },
+  { year: 2019, count: 1650, note: 'Creux 2019' },
+  { year: 2020, count: 1865, note: 'Reprise' },
+  { year: 2021, count: 2295, note: 'Hausse' },
+  { year: 2022, count: 2410, note: 'Avant le pic' },
+  { year: 2023, count: 4940, note: 'Volume ×2 (~5 000)' },
+];
+
+export const MODEL_BENCHMARKS: readonly {
+  id: number;
+  name: string;
+  values: readonly [number, number, number];
+  codeLine: string;
+  title: string;
+  desc: string;
+  note: string;
+}[] = [
+  {
+    id: 0,
+    name: 'F1-Macro',
+    values: [0.8515, 0.8466, 0.705],
+    codeLine: "f1_m = f1_score(y_test, preds, average='macro')",
+    title: 'Meilleur sur toutes les classes',
+    desc: 'Naive Bayes tombe à 0,7050 sur les petites classes (Credit card).',
+    note: 'class_weight="balanced" équilibre chaque service.',
+  },
+  {
+    id: 1,
+    name: 'Réussite globale',
+    values: [0.8973, 0.8891, 0.861],
+    codeLine: 'acc = accuracy_score(y_test, preds)',
+    title: 'Près de 9 dossiers sur 10',
+    desc: '89,73 % de bonnes réponses dès la réception.',
+    note: 'Testé sur 3 994 nouveaux messages.',
+  },
+  {
+    id: 2,
+    name: 'F1 pondéré',
+    values: [0.8971, 0.891, 0.8398],
+    codeLine: "f1_w = f1_score(y_test, preds, average='weighted')",
+    title: 'Score stable',
+    desc: 'Linear SVM reste devant sur tous les indicateurs.',
+    note: 'Très bon équilibre entre précision et rappel.',
+  },
+];
+
+export const CLASSIFIER_LABELS = [
+  'Linear SVM',
+  'Logistic Regression',
+  'Naive Bayes',
 ] as const;
 
-// Rows = Declared (Déclaré), Cols = Predicted (Prédit)
-export const CONFUSION_MATRIX: number[][] = [
-  [644, 12, 2, 21, 11],
-  [31, 141, 8, 25, 2],
-  [7, 11, 314, 53, 9],
-  [36, 33, 54, 1623, 38],
-  [18, 2, 8, 29, 862],
-];
+export interface GenAiPrescriptiveCase {
+  id: string;
+  tabLabel: string;
+  input: string;
+  dept: string;
+  urgency: string;
+  summary: string;
+  rootCause: string;
+  email: string;
+}
 
-export const MODEL_BENCHMARKS: ModelBenchmark[] = [
+export const GENAI_PRESCRIPTIVE_CASES: readonly GenAiPrescriptiveCase[] = [
   {
-    id: 'nb',
-    name: 'Naive Bayes multinomial',
-    principle: 'Fréquences conditionnelles par classe',
-    setting: 'Référence probabiliste standard',
-    accuracyPct: 86.10,
-    weightedF1: 0.8398,
-    macroF1: 0.7050,
-    rationale: 'Rapide en référence, mais pénalisé par le déséquilibre (F1 macro à 0,7050 sur les classes rares).',
+    id: 'debt',
+    tabLabel: 'Cas 1 : Recouvrement (FDCPA)',
+    input:
+      '"Wakefield Associates keeps contacting me by SMS about a medical debt even though I sent a written debt verification request by certified mail over 45 days ago and never received a response."',
+    dept: 'Debt collection',
+    urgency: 'Urgence : Élevée',
+    summary:
+      'Relances SMS pour une dette médicale malgré une lettre envoyée il y a 45 jours sans réponse.',
+    rootCause:
+      'Aucune réponse donnée dans le délai légal (non-respect de la loi FDCPA).',
+    email:
+      '"Dear Customer, thank you for bringing this matter to our attention. We have escalated your case to our compliance team and requested an immediate hold on all collection activities..."',
   },
   {
-    id: 'logreg',
-    name: 'Régression logistique',
-    principle: 'Frontière linéaire probabiliste',
-    setting: 'class_weight = "balanced"',
-    accuracyPct: 88.91,
-    weightedF1: 0.8910,
-    macroF1: 0.8466,
-    rationale: 'Un bond de +0,1416 en F1 macro grâce à la pondération des classes minoritaires.',
+    id: 'mortgage',
+    tabLabel: 'Cas 2 : Prêt immo (Escrow)',
+    input:
+      '"My mortgage servicer increased my monthly escrow payment by $400 without explanation and applied my last two payments to suspense instead of principal and interest."',
+    dept: 'Mortgage',
+    urgency: 'Urgence : Élevée',
+    summary:
+      'Hausse de 400 $ sans explication et deux paiements mis en attente au lieu de payer le prêt.',
+    rootCause:
+      'Hausse du compte séquestre non expliquée + erreur d’enregistrement.',
+    email:
+      '"Dear Customer, we sincerely apologize for the concern caused by the increase in your escrow payment. Our Mortgage Servicing Department is auditing your account..."',
   },
   {
-    id: 'svm',
-    name: 'Linear SVM (LinearSVC)',
-    principle: 'Séparation linéaire à vaste marge',
-    setting: 'class_weight = "balanced"',
-    accuracyPct: 89.73,
-    weightedF1: 0.8971,
-    macroF1: 0.8515,
-    isWinner: true,
-    rationale: 'Idéal pour les matrices TF-IDF creuses (15 000 dim.) : maximise la marge et domine les 3 métriques.',
-  },
-];
-
-export const SMS_DEMO_SCORES = [
-  { label: 'Recouvrement', scorePct: 85.1, highlight: true },
-  { label: 'Immobilier', scorePct: 5.9, highlight: false },
-  { label: 'Compte bancaire', scorePct: 3.8, highlight: false },
-  { label: 'Carte de crédit', scorePct: 2.9, highlight: false },
-  { label: 'Dossier de crédit', scorePct: 2.4, highlight: false },
-];
-
-export const DEMO_NARRATIVE_SAMPLES = [
-  {
-    id: 'capital-one',
-    label: 'Notebook Cell 4 (Capital One)',
-    raw: "Nine fraudulent accounts have been opened through Capital One under my name, my wife 's name or under our address in the last 6 months. Account XXXX.",
-  },
-  {
-    id: 'wakefield',
-    label: 'Cas Démo SMS (Wakefield)',
-    raw: 'Wakefield Associates keeps contacting me by SMS about a medical debt of $480. I sent a written verification request more than 45 days ago to XXXX.',
-  },
-  {
-    id: 'card-dispute',
-    label: 'Litige Carte / Compte (Ambiguïté)',
-    raw: 'My XXXX credit card ATM cash advance fee of $35 was debited twice from my checking account and sent to debt collection.',
+    id: 'card',
+    tabLabel: 'Cas 3 : Carte (Fraude)',
+    input:
+      '"Someone opened two fraudulent credit card accounts under my name and address. I reported the identity theft to the bank three weeks ago, yet late fees are still being charged."',
+    dept: 'Credit card',
+    urgency: 'Urgence : Élevée',
+    summary:
+      'Deux cartes ouvertes sans accord il y a 3 semaines, mais des frais de retard tombent encore.',
+    rootCause:
+      'Facturation non bloquée après le signalement de fraude.',
+    email:
+      '"Dear Customer, we take identity theft extremely seriously and deeply regret that late fees continued to accrue. We have placed an immediate freeze on both accounts..."',
   },
 ];

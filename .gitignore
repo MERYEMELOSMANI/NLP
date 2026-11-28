@@ -9,7 +9,6 @@ PROJECT.zip
 node_modules/
 .next/
 dist/
-finsight-*
 
 # Secrets
 .env

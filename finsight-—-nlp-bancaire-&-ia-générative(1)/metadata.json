@@ -1,0 +1,8 @@
+{
+  "name": "FinSight — NLP bancaire & IA générative",
+  "description": "Présentation interactive Master IASDO : routage de réclamations bancaires par TF-IDF, Linear SVM et génération de réponses assistée par Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
