@@ -921,12 +921,12 @@ export const DeploySlide: React.FC<JumpProps> = ({ onJump }) => {
             Tester la vraie application en direct
           </span>
           <div className="font-display font-bold text-lg text-white mt-0.5">
-            bank-complaints-nlp.streamlit.app
+            FinSight Analytics — Triage en direct
           </div>
         </div>
 
         <a
-          href="https://bank-complaints-nlp.streamlit.app"
+          href="/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#d5ff60] hover:bg-[#e3ff92] text-[#141a0d] font-bold text-sm transition-colors whitespace-nowrap shrink-0"

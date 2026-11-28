@@ -288,7 +288,7 @@ export function BankPulseDemoSlide() {
       <div className="case-photo"><PresentationArtwork variant="complaint"/><span>Wakefield Associates · Recouvrement</span></div>
       <div className="case-story"><div className="case-tabs" aria-label="Étapes du dossier">{demoSteps.map((entry,i)=><button key={entry.label} aria-pressed={i===step} onClick={()=>setStep(i)}>{entry.label}</button>)}</div>
         <div key={step} aria-live="polite" className="case-detail slide-enter"><small>{item.caption}</small><h2>{item.title}</h2><p>{item.body}</p></div>
-        <div className="case-launch"><a className="cover-action" href="/demo/?from=slides">Ouvrir BankPulse <span aria-hidden="true">↗</span></a><p>Démo locale · Routage par mots-clés pondérés. Le mode hors ligne prépare une fiche de travail.</p></div>
+        <div className="case-launch"><a className="cover-action" href="/?from=slides">Ouvrir BankPulse <span aria-hidden="true">↗</span></a><p>Démo locale · Routage par mots-clés pondérés. Le mode hors ligne prépare une fiche de travail.</p></div>
       </div>
     </div>
   </SlideFrame>
