@@ -1,0 +1,17 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "npm"]
+
+[phases.install]
+cmds = [
+  "cd PROJECT && npm install --include=dev",
+  "cd PRESENTATION && npm install --include=dev"
+]
+
+[phases.build]
+cmds = [
+  "cd PROJECT && npm run build",
+  "cd PRESENTATION && npm run build"
+]
+
+[start]
+cmd = "cd PROJECT && npx tsx server.ts"
