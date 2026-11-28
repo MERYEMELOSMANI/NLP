@@ -1,0 +1,265 @@
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
+import express from "express";
+import http from "http";
+import path from "path";
+import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
+import {
+  getGeminiApiFailure,
+  parseGeminiAnalysis,
+} from "./src/utils/geminiApi";
+import { createTextClassifier, type SerializedTextModel } from "./src/utils/svmClassifier";
+import type { ComplaintTicket, KaggleDatasetSummary } from "./src/types";
+import { cleanComplaintText, countWords } from "./src/utils/complaintUtils";
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT ?? 3001);
+const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+interface KaggleArtifact {
+  sourceFingerprint: string;
+  summary: KaggleDatasetSummary;
+  records: ComplaintTicket[];
+  model: SerializedTextModel;
+  verificationCases: Array<{
+    narrative: string;
+    predictedProduct: string;
+    scores: number[];
+  }>;
+}
+
+function loadKaggleArtifact(): KaggleArtifact {
+  const artifactPath = path.resolve(__dirname, "data", "kaggle-artifacts.json");
+  let artifact: KaggleArtifact;
+  try {
+    artifact = JSON.parse(readFileSync(artifactPath, "utf8")) as KaggleArtifact;
+  } catch (error: unknown) {
+    const reason = error instanceof Error ? error.message : "Unknown file error.";
+    throw new Error(
+      `Kaggle data artifact is unavailable at ${artifactPath}. Run ` +
+        "`python scripts\\prepare_kaggle_data.py` from PROJECT first. " +
+        `Details: ${reason}`,
+    );
+  }
+  if (
+    artifact.sourceFingerprint !== artifact.summary.sampleFingerprint ||
+    artifact.records.length !== artifact.summary.stratifiedSampleSize
+  ) {
+    throw new Error(
+      "Kaggle data artifact is inconsistent. Rebuild it with scripts\\prepare_kaggle_data.py.",
+    );
+  }
+  return artifact;
+}
+
+function getConfiguredGeminiApiKey(): string | undefined {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const placeholder = apiKey?.toLowerCase();
+  return apiKey && placeholder !== "my_gemini_api_key" && placeholder !== "your_gemini_key"
+    ? apiKey
+    : undefined;
+}
+
+function getGeminiClient(): GoogleGenAI {
+  const apiKey = getConfiguredGeminiApiKey();
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured in PROJECT/.env.");
+  }
+  return new GoogleGenAI({ apiKey, httpOptions: { timeout: 60_000 } });
+}
+
+async function callGeminiWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (error: unknown) {
+      lastError = error;
+      const status =
+        typeof error === "object" && error !== null && "status" in error
+          ? Number((error as { status?: unknown }).status)
+          : 0;
+      if (![429, 500, 503].includes(status) || attempt === maxRetries) {
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+}
+
+async function startServer() {
+  const kaggleArtifact = loadKaggleArtifact();
+  const classifier = createTextClassifier(kaggleArtifact.model);
+  const app = express();
+  const httpServer = http.createServer(app);
+  app.use(express.json({ limit: "1mb" }));
+
+  app.get("/api/health", (_req, res) => {
+    const hasKey = Boolean(getConfiguredGeminiApiKey());
+    res.json({
+      ok: true,
+      model: MODEL_NAME,
+      geminiConfigured: hasKey,
+      datasetRecords: kaggleArtifact.records.length,
+      classifierModel: classifier.modelName,
+    });
+  });
+
+  app.get("/api/dataset", (_req, res) => {
+    res.json({
+      summary: kaggleArtifact.summary,
+      records: kaggleArtifact.records,
+    });
+  });
+
+  app.post("/api/classify", (req, res) => {
+    const { narrative } = req.body as { narrative?: unknown };
+    if (typeof narrative !== "string" || !narrative.trim()) {
+      res.status(400).json({ error: "Please provide a complaint narrative." });
+      return;
+    }
+    try {
+      res.json({
+        modelName: classifier.modelName,
+        prediction: classifier.classify(narrative),
+      });
+    } catch (error: unknown) {
+      const message =
+        error instanceof Error ? error.message : "The Kaggle classifier failed.";
+      if (message.includes("at least 5 cleaned words")) {
+        res.status(422).json({ error: message });
+        return;
+      }
+      console.error("Kaggle /api/classify error:", error);
+      res.status(500).json({ error: message });
+    }
+  });
+
+  app.post("/api/analyze", async (req, res) => {
+    try {
+      const { narrative, language = "fr" } = req.body as {
+        narrative?: string;
+        language?: "fr" | "en";
+      };
+
+      if (!narrative || typeof narrative !== "string" || narrative.trim().length < 15) {
+        res.status(400).json({
+          error: "Please provide a consumer complaint narrative of at least 15 characters.",
+        });
+        return;
+      }
+
+      if (countWords(cleanComplaintText(narrative)) < 5) {
+        res.status(422).json({
+          error: "Complaint text must contain at least 5 cleaned words.",
+        });
+        return;
+      }
+
+      const prediction = classifier.classify(narrative);
+      const predictedDepartment = prediction.predictedProduct;
+
+      const ai = getGeminiClient();
+
+      const langDirective =
+        language === "fr"
+          ? "Write managerSummary, rootCause, urgencyJustification, and recommendedAction in clear, professional French. Write empathicResponse in fluent, professional English ready to send to a US banking customer."
+          : "Write managerSummary, rootCause, urgencyJustification, recommendedAction, and empathicResponse in clear, professional English.";
+
+      const systemInstruction = `You are a senior banking customer operations & regulatory compliance AI assistant (CFPB complaint triage).
+A consumer complaint narrative has already been routed by the trained Kaggle text classifier into the department: "${predictedDepartment}".
+Analyze the raw consumer complaint narrative and produce structured prescriptive guidance for the banking operations team.
+${langDirective}
+Keep managerSummary to at most 2 concise sentences, rootCause to 1 precise sentence, urgencyJustification to 1 concise sentence, and recommendedAction to a short actionable escalation directive (max 10 words).
+Return only one JSON object with exactly these string keys: managerSummary, rootCause, urgencyLevel (High, Medium, or Low), urgencyJustification, recommendedAction, empathicResponse. Do not include markdown fences or additional text.`;
+
+      const response = await callGeminiWithRetry(() =>
+        ai.models.generateContent({
+          model: MODEL_NAME,
+          contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 6000)}\n"""`,
+          config: {
+            systemInstruction,
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+            maxOutputTokens: 500,
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                managerSummary: { type: Type.STRING },
+                rootCause: { type: Type.STRING },
+                urgencyLevel: { type: Type.STRING },
+                urgencyJustification: { type: Type.STRING },
+                recommendedAction: { type: Type.STRING },
+                empathicResponse: { type: Type.STRING },
+              },
+              required: [
+                "managerSummary",
+                "rootCause",
+                "urgencyLevel",
+                "urgencyJustification",
+                "recommendedAction",
+                "empathicResponse",
+              ],
+            },
+          },
+        })
+      );
+
+      res.json({
+        model: MODEL_NAME,
+        predictedDepartment,
+        language,
+        analysis: parseGeminiAnalysis(response.text ?? ""),
+      });
+    } catch (err: unknown) {
+      console.error("Gemini /api/analyze error:", err);
+      const failure = getGeminiApiFailure(err);
+      res.status(failure.status).json({ error: failure.message });
+    }
+  });
+
+  if (process.env.NODE_ENV === "production") {
+    const distPath = path.resolve(__dirname, "dist");
+    app.use("/demo", express.static(distPath));
+    app.get("/demo/*", (_req, res) => res.sendFile(path.join(distPath, "index.html")));
+    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
+    app.use(express.static(deckPath));
+    app.get("*", (_req, res) => {
+      res.sendFile(path.join(deckPath, "index.html"));
+    });
+  } else {
+    const hmrDisabled = process.env.DISABLE_HMR === "true";
+    const { createServer: createViteServer } = await import("vite");
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        hmr: !hmrDisabled,
+        ws: { server: httpServer },
+      },
+      appType: "spa",
+    });
+    app.use(vite.middlewares);
+  }
+
+  httpServer.listen(PORT, "127.0.0.1", () => {
+    const address = httpServer.address();
+    if (!address || typeof address === "string") return;
+    const url = "http://127.0.0.1:" + address.port;
+    console.log("FinSight Analytics · " + url);
+    if (process.env.FINSIGHT_OPEN === "1") {
+      spawn("explorer.exe", [url], { detached: true, stdio: "ignore" }).unref();
+    }
+  });
+}
+
+startServer().catch((error: unknown) => {
+  console.error("FinSight server failed to start:", error);
+  process.exitCode = 1;
+});

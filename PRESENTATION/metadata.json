@@ -1,0 +1,6 @@
+{
+  "name": "FinSight Analytics · Soutenance Master IASDO",
+  "description": "Présentation interactive de soutenance Master IASDO : routage supervisé des réclamations CFPB par Linear SVM et génération structurée via Gemini API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

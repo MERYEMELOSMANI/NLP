@@ -1,0 +1,25 @@
+# Large raw CFPB dataset (3.08 GB) & Archives
+complaints.csv
+*.csv
+!sample.csv.gz
+PROJECT.zip
+*.zip
+
+# Node dependencies
+node_modules/
+.next/
+dist/
+finsight-*
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.toml
+.streamlit/secrets.toml
+
+# Python cache & logs
+__pycache__/
+*.py[cod]
+*.log
+*.tmp

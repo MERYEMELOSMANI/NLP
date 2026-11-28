@@ -1,0 +1,6 @@
+{
+  "name": "FinSight — Consumer Complaint NLP & GenAI Triage",
+  "description": "CFPB Consumer Complaint Classification (Linear SVM) and Prescriptive Gemini AI Triage Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
