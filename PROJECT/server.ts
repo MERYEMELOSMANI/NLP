@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import express from "express";
 import http from "http";
 import path from "path";
@@ -20,7 +20,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT ?? 3001);
-const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const HOST = process.env.HOST || "0.0.0.0";
+const MODEL_NAME = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
 
 interface KaggleArtifact {
   sourceFingerprint: string;
@@ -229,11 +230,26 @@ Return only one JSON object with exactly these string keys: managerSummary, root
     const distPath = path.resolve(__dirname, "dist");
     app.use("/demo", express.static(distPath));
     app.get("/demo/*", (_req, res) => res.sendFile(path.join(distPath, "index.html")));
-    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
-    app.use(express.static(deckPath));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(deckPath, "index.html"));
+    
+    // Serve standalone HTML presentation
+    const htmlDeckPath = path.resolve(__dirname, "../presentation_finsight_nlp_genai.html");
+    app.get("/slides", (_req, res) => {
+      if (existsSync(htmlDeckPath)) return res.sendFile(htmlDeckPath);
+      res.redirect("/");
     });
+
+    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
+    if (existsSync(deckPath)) {
+      app.use(express.static(deckPath));
+      app.get("*", (_req, res) => {
+        res.sendFile(path.join(deckPath, "index.html"));
+      });
+    } else {
+      app.use(express.static(distPath));
+      app.get("*", (_req, res) => {
+        res.sendFile(path.join(distPath, "index.html"));
+      });
+    }
   } else {
     const hmrDisabled = process.env.DISABLE_HMR === "true";
     const { createServer: createViteServer } = await import("vite");
@@ -248,10 +264,10 @@ Return only one JSON object with exactly these string keys: managerSummary, root
     app.use(vite.middlewares);
   }
 
-  httpServer.listen(PORT, "127.0.0.1", () => {
+  httpServer.listen(PORT, HOST, () => {
     const address = httpServer.address();
     if (!address || typeof address === "string") return;
-    const url = "http://127.0.0.1:" + address.port;
+    const url = "http://" + HOST + ":" + address.port;
     console.log("FinSight Analytics · " + url);
     if (process.env.FINSIGHT_OPEN === "1") {
       spawn("explorer.exe", [url], { detached: true, stdio: "ignore" }).unref();
