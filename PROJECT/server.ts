@@ -5,7 +5,7 @@ import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import {
   getGeminiApiFailure,
   parseGeminiAnalysis,
@@ -187,7 +187,7 @@ Return only one JSON object with exactly these string keys: managerSummary, root
           contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 6000)}\n"""`,
           config: {
             systemInstruction,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+            thinkingConfig: undefined,
             maxOutputTokens: 500,
             responseMimeType: "application/json",
             responseSchema: {
