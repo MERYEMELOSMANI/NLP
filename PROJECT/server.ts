@@ -229,10 +229,13 @@ Return only one JSON object with exactly these string keys: managerSummary, root
   if (process.env.NODE_ENV === "production") {
     const distPath = path.resolve(__dirname, "dist");
 
-    // Serve the interactive presentation at /presentation
+    // Serve the interactive presentation at /presentation/
     const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
     if (existsSync(deckPath)) {
       app.use("/presentation", express.static(deckPath));
+      app.get("/presentation", (_req, res) => {
+        res.sendFile(path.join(deckPath, "index.html"));
+      });
       app.get("/presentation/*", (_req, res) => {
         res.sendFile(path.join(deckPath, "index.html"));
       });
