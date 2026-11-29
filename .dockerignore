@@ -2,6 +2,7 @@
 node_modules/
 PROJECT/node_modules/
 PRESENTATION/node_modules/
+finsight_PRESENTATION_NEW/node_modules/
 finsight-*/node_modules/
 
 # Skip large data file — copied separately below
@@ -10,6 +11,7 @@ finsight-*/node_modules/
 # Skip dist folders — built inside Docker
 PROJECT/dist/
 PRESENTATION/dist/
+finsight_PRESENTATION_NEW/dist/
 finsight-*/dist/
 
 # Skip Python/Streamlit stuff not needed in Docker

@@ -229,7 +229,7 @@ Return only one JSON object with exactly these string keys: managerSummary, root
     const distPath = path.resolve(__dirname, "dist");
 
     // Serve the interactive presentation at /presentation/
-    const deckPath = path.resolve(__dirname, "../PRESENTATION/dist");
+    const deckPath = path.resolve(__dirname, "../finsight_PRESENTATION_NEW/dist");
     if (existsSync(deckPath)) {
       app.use("/presentation", express.static(deckPath));
       app.get("/presentation", (_req, res) => {

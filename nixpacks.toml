@@ -4,13 +4,13 @@ nixPkgs = ["nodejs_20", "npm"]
 [phases.install]
 cmds = [
   "cd PROJECT && npm ci --include=dev",
-  "cd PRESENTATION && npm ci --include=dev"
+  "cd finsight_PRESENTATION_NEW && npm install --include=dev --legacy-peer-deps"
 ]
 
 [phases.build]
 cmds = [
   "cd PROJECT && npm run build",
-  "cd PRESENTATION && npm run build"
+  "cd finsight_PRESENTATION_NEW && npm run build"
 ]
 
 [start]

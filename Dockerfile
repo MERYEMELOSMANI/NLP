@@ -4,17 +4,17 @@ WORKDIR /app
 
 # ── Layer-cached: only re-runs when package.json changes ──────────────────────
 COPY PROJECT/package*.json ./PROJECT/
-COPY PRESENTATION/package*.json ./PRESENTATION/
+COPY finsight_PRESENTATION_NEW/package*.json ./finsight_PRESENTATION_NEW/
 RUN cd PROJECT && npm ci --include=dev
-RUN cd PRESENTATION && npm ci --include=dev
+RUN cd finsight_PRESENTATION_NEW && npm install --include=dev --legacy-peer-deps
 
 # ── Source files ───────────────────────────────────────────────────────────────
 COPY PROJECT ./PROJECT
-COPY PRESENTATION ./PRESENTATION
+COPY finsight_PRESENTATION_NEW ./finsight_PRESENTATION_NEW
 
 # ── Build both frontend apps ───────────────────────────────────────────────────
 RUN cd PROJECT && npm run build
-RUN cd PRESENTATION && npm run build
+RUN cd finsight_PRESENTATION_NEW && npm run build
 
 # ── Pre-compile server TypeScript → JS so startup is instant ──────────────────
 RUN cd PROJECT && npx tsc --outDir dist-server --module nodenext --moduleResolution nodenext --target esnext --skipLibCheck server.ts 2>/dev/null || true
@@ -30,7 +30,7 @@ RUN cd PROJECT && npm ci --omit=dev
 
 # Copy built assets
 COPY --from=builder /app/PROJECT/dist ./PROJECT/dist
-COPY --from=builder /app/PRESENTATION/dist ./PRESENTATION/dist
+COPY --from=builder /app/finsight_PRESENTATION_NEW/dist ./finsight_PRESENTATION_NEW/dist
 
 # Copy data + server source (tsx fallback if tsc output missing)
 COPY --from=builder /app/PROJECT/data ./PROJECT/data
