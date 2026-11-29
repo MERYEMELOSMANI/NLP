@@ -1405,23 +1405,23 @@ export const DeploySlide: React.FC<JumpProps> = ({ onJump }) => {
       step: '1. Entraînement',
       title: 'Notebook Kaggle',
       stat: '19 969 textes · F1 0,8515',
-      detail: 'Entraînement unique TF-IDF (15 000) + Linear SVM.',
+      detail: 'Entraînement unique TF-IDF (15 000) + Linear SVM. Joblib utilisé dans le notebook pour sauvegarder les modèles.',
       icon: Laptop,
       zone: 'offline' as const,
     },
     {
-      step: '2. Export figé',
-      title: 'Fichiers Joblib (.pkl)',
-      stat: 'Modèle + vocabulaire',
-      detail: 'Export réutilisable sans ré-entraînement en production.',
+      step: '2. Export JSON',
+      title: 'kaggle-artifacts.json',
+      stat: 'Vocabulaire · IDF · Poids SVM',
+      detail: 'json.dump() exporte vocab, valeurs IDF, coefficients, intercepts et n-grammes.',
       icon: Database,
       zone: 'offline' as const,
     },
     {
-      step: '3. Inférence locale',
-      title: 'clean_text + Linear SVM',
+      step: '3. Inférence TypeScript',
+      title: 'svmClassifier.ts',
       stat: 'Routage CPU instantané',
-      detail: 'Nettoie la plainte et prédit le service bancaire en ms.',
+      detail: 'Reporte TF-IDF + score de décision SVM entièrement en TypeScript, sans Python en prod.',
       icon: GitBranch,
       zone: 'live' as const,
     },
@@ -1530,7 +1530,7 @@ export const DeploySlide: React.FC<JumpProps> = ({ onJump }) => {
                 <ArrowRight className="w-6 h-6" />
               </motion.div>
               <span className="font-mono-code slide-tech font-bold text-[#452a81] text-center">
-                Artefacts .pkl
+                Paramètres JSON
               </span>
             </div>
 
