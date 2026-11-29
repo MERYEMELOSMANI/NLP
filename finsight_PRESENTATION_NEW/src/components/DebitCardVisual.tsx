@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Wifi, RotateCw, ShieldCheck } from 'lucide-react';
 
 interface DebitCardVisualProps {
@@ -13,6 +13,15 @@ export const DebitCardVisual: React.FC<DebitCardVisualProps> = ({
   const [flipped, setFlipped] = useState(false);
   const [masked, setMasked] = useState(true);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  // Auto-flip every 2.5 seconds and toggle masked elements in sync
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFlipped((f) => !f);
+      setMasked((m) => !m);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
