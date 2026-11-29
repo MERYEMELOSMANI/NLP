@@ -73,7 +73,7 @@ export const LiveCodeRunner: React.FC<LiveCodeRunnerProps> = ({
   const shownLogs = steps.slice(0, visibleCount);
 
   return (
-    <div className="rounded-lg border border-[#383447] bg-[#13121b] overflow-hidden text-left flex flex-col">
+    <div className="keep-dark rounded-lg border border-[#383447] bg-[#13121b] overflow-hidden text-left flex flex-col shadow-md">
       {/* Header bar */}
       <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#1c1a27] border-b border-[#322e42]">
         <div className="flex items-center gap-2 min-w-0">

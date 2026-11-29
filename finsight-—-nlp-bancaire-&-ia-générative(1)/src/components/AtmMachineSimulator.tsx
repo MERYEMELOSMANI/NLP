@@ -25,7 +25,7 @@ export const AtmMachineSimulator: React.FC = () => {
   };
 
   return (
-    <div className="rounded-lg border border-[#3c394b] bg-[#14131d] overflow-hidden shadow-xl">
+    <div className="keep-dark rounded-lg border border-[#3c394b] bg-[#14131d] overflow-hidden shadow-xl">
       <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[#1e1c2b] border-b border-[#343044]">
         <div className="flex items-center gap-2">
           <CreditCard className="w-4 h-4 text-[#d5ff60]" />

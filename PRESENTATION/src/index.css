@@ -60,14 +60,15 @@
   border-color: #dedbe8 !important;
 }
 
-.theme-light-mode header button,
-.theme-light-mode header span {
+.theme-light-mode header .text-white,
+.theme-light-mode header .text-\[\#e5e3ee\],
+.theme-light-mode header .text-\[\#c9c6d4\] {
   color: #181622 !important;
 }
 
-.theme-light-mode header .text-\[\#e5e3ee\],
-.theme-light-mode header .text-\[\#c9c6d4\] {
-  color: #4b475a !important;
+.theme-light-mode header .text-\[\#d5ff60\],
+.theme-light-mode header .text-\[\#b5a7ff\] {
+  color: #6144c2 !important;
 }
 
 .theme-light-mode footer {
@@ -76,12 +77,12 @@
   border-color: #dedbe8 !important;
 }
 
-.theme-light-mode footer button {
+.theme-light-mode footer button:not(.bg-\[\#d5ff60\]) {
   color: #181622 !important;
   border-color: #c9c5d8 !important;
 }
 
-.theme-light-mode footer button:hover {
+.theme-light-mode footer button:not(.bg-\[\#d5ff60\]):hover {
   background-color: #f0edf8 !important;
   border-color: #6144c2 !important;
 }
@@ -108,113 +109,116 @@
   color: #181622 !important;
 }
 
-/* Slide container dark backgrounds */
-.theme-light-mode main .bg-\[\#090910\],
-.theme-light-mode main .bg-\[\#101018\],
-.theme-light-mode main .bg-\[\#0e0e16\],
-.theme-light-mode main .bg-\[\#11101a\],
-.theme-light-mode main .bg-\[\#161522\],
-.theme-light-mode main .bg-\[\#171622\],
-.theme-light-mode main .bg-\[\#191724\],
-.theme-light-mode main .bg-\[\#181622\] {
+/* Slide root dark backgrounds (only non-button containers outside keep-dark) */
+.theme-light-mode main .bg-\[\#090910\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#101018\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#0e0e16\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#11101a\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#161522\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#171622\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#191724\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #f6f5f9 !important;
   color: #181622 !important;
 }
 
-.theme-light-mode main [class*="radial-gradient"] {
-  background: transparent !important;
-}
-
-/* Dark cards & panels convert to crisp clean white with soft border */
-.theme-light-mode main .bg-\[\#151421\],
-.theme-light-mode main .bg-\[\#15141f\],
-.theme-light-mode main .bg-\[\#151420\],
-.theme-light-mode main .bg-\[\#171624\],
-.theme-light-mode main .bg-\[\#1a1826\],
-.theme-light-mode main .bg-\[\#1b1928\],
-.theme-light-mode main .bg-\[\#1c1a29\],
-.theme-light-mode main .bg-\[\#1c1b2c\],
-.theme-light-mode main .bg-\[\#201e2e\],
-.theme-light-mode main .bg-\[\#211e2d\],
-.theme-light-mode main .bg-\[\#242033\],
-.theme-light-mode main .bg-\[\#262235\],
-.theme-light-mode main .bg-\[\#282136\],
-.theme-light-mode main .bg-\[\#2a2738\],
-.theme-light-mode main .bg-\[\#2c273c\],
-.theme-light-mode main .bg-\[\#362c4a\],
-.theme-light-mode main .bg-\[\#11101a\]\/82,
-.theme-light-mode main .bg-\[\#171624\]\/80,
-.theme-light-mode main .bg-\[\#151421\]\/95,
-.theme-light-mode main .bg-\[\#100f18\] {
+/* Note: keep button.bg-[#181622] dark with white text (used for active filter tabs), only lighten div.bg-[#181622] */
+.theme-light-mode main div.bg-\[\#181622\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
   color: #181622 !important;
   border-color: #dedbe8 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-/* Text colors in light mode */
-.theme-light-mode main .text-white,
-.theme-light-mode main .text-\[\#f2f1f5\],
-.theme-light-mode main .text-\[\#f3f2f6\],
-.theme-light-mode main .text-\[\#ece9f6\],
-.theme-light-mode main .text-\[\#e5e3ee\] {
+.theme-light-mode main [class*="radial-gradient"]:not(.keep-dark):not(.keep-dark *) {
+  background: transparent !important;
+}
+
+/* Dark cards & panels -> crisp white cards with subtle border */
+.theme-light-mode main :is(.bg-\[\#151421\], .bg-\[\#15141f\], .bg-\[\#151420\], .bg-\[\#171624\], .bg-\[\#1a1826\], .bg-\[\#1b1928\], .bg-\[\#1c1a29\], .bg-\[\#1c1b2c\], .bg-\[\#201e2e\], .bg-\[\#211e2d\], .bg-\[\#242033\], .bg-\[\#262235\], .bg-\[\#282136\], .bg-\[\#2a2738\], .bg-\[\#2c273c\], .bg-\[\#362c4a\], .bg-\[\#11101a\]\/82, .bg-\[\#171624\]\/80, .bg-\[\#151421\]\/95, .bg-\[\#100f18\], .bg-\[\#13111c\], .bg-\[\#14131e\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+  box-shadow: 0 1px 3px rgba(24, 22, 34, 0.06);
+}
+
+/* Dark-tinted highlight boxes -> clean light pastel boxes */
+.theme-light-mode main :is(.bg-\[\#22291b\], .bg-\[\#222b1a\], .bg-\[\#242c1a\], .bg-\[\#1e231a\], .bg-\[\#1f261b\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #f0ecfe !important;
+  color: #181622 !important;
+  border-color: #c5b6f7 !important;
+}
+
+.theme-light-mode main .bg-amber-950\/35:not(.keep-dark):not(.keep-dark *) {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #f59e0b !important;
+}
+
+.theme-light-mode main .bg-rose-950\/60:not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border-color: #fda4af !important;
+}
+
+/* Light-colored text on dark surfaces -> dark readable text (excluding keep-dark and solid colored buttons/badges) */
+.theme-light-mode main :is(.text-white, .text-\[\#f2f1f5\], .text-\[\#f3f2f6\], .text-\[\#ece9f6\], .text-\[\#e5e3ee\], .text-\[\#e6e1f5\], .text-\[\#e8e5f4\], .text-\[\#e4ddff\], .text-\[\#ede9f8\], .text-\[\#edeaf6\], .text-\[\#edebf4\], .text-\[\#d4d0e2\], .text-\[\#d8d4e8\], .text-\[\#dbd6eb\], .text-\[\#dcd4f5\], .text-\[\#dcd7eb\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#7856ec\]):not(.bg-\[\#7856ec\] *):not(.bg-\[\#6144c2\]):not(.bg-\[\#6144c2\] *):not(.bg-\[\#452a81\]):not(.bg-\[\#452a81\] *):not(.bg-\[\#181622\]):not(.bg-\[\#181622\] *):not(.bg-\[\#d5ff60\]):not(.bg-\[\#d5ff60\] *):not(.bg-\[\#d97706\]):not(.bg-\[\#d97706\] *) {
   color: #181622 !important;
 }
 
-.theme-light-mode main .text-\[\#cfcbe0\],
-.theme-light-mode main .text-\[\#bcbacb\],
-.theme-light-mode main .text-\[\#c6c1d1\],
-.theme-light-mode main .text-\[\#c9c6d4\],
-.theme-light-mode main .text-\[\#9c96ad\],
-.theme-light-mode main .text-\[\#7b748b\] {
+.theme-light-mode main :is(.text-\[\#cfcbe0\], .text-\[\#bcbacb\], .text-\[\#c6c1d1\], .text-\[\#c9c6d4\], .text-\[\#c4bfd2\], .text-\[\#c8c3d6\], .text-\[\#cbc6d8\], .text-\[\#9c96ad\], .text-\[\#9e96b2\], .text-\[\#9e96b8\], .text-\[\#a9a0bf\], .text-\[\#a9a2bc\], .text-\[\#7b748b\], .text-\[\#6d6584\], .text-\[\#6e6782\], .text-\[\#78708d\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#7856ec\] *):not(.bg-\[\#181622\] *):not(.bg-\[\#d5ff60\] *) {
   color: #555065 !important;
 }
 
-/* Accent colors in light mode: replace neon acid (#d5ff60) and periwinkle (#b5a7ff) with elegant deep violet */
-.theme-light-mode main .text-\[\#b5a7ff\] {
+.theme-light-mode main :is(.text-amber-200, .text-amber-300):not(.keep-dark):not(.keep-dark *) {
+  color: #92400e !important;
+}
+
+.theme-light-mode main .text-rose-300:not(.keep-dark):not(.keep-dark *) {
+  color: #9f1239 !important;
+}
+
+/* Accent colors in light mode */
+.theme-light-mode main :is(.text-\[\#b5a7ff\], .text-\[\#d5ff60\], .text-\[\#c2a9ff\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#181622\]):not(.bg-\[\#181622\] *) {
   color: #6144c2 !important;
 }
 
-.theme-light-mode main .text-\[\#d5ff60\] {
-  color: #6144c2 !important;
-}
-
-.theme-light-mode main .bg-\[\#d5ff60\] {
+/* Solid lime buttons (#d5ff60) -> solid deep violet (#6144c2) with crisp white text */
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #6144c2 !important;
   color: #ffffff !important;
 }
 
-.theme-light-mode main .bg-\[\#d5ff60\]:hover,
-.theme-light-mode main .hover\:bg-\[\#e2ff8f\]:hover,
-.theme-light-mode main .hover\:bg-\[\#e4ff94\]:hover {
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) * {
+  color: #ffffff !important;
+}
+
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *):hover,
+.theme-light-mode main .hover\:bg-\[\#e2ff8f\]:not(.keep-dark):not(.keep-dark *):hover,
+.theme-light-mode main .hover\:bg-\[\#e4ff94\]:not(.keep-dark):not(.keep-dark *):hover {
   background-color: #5035a8 !important;
   color: #ffffff !important;
 }
 
-.theme-light-mode main .border-\[\#d5ff60\] {
+/* Solid dark/purple buttons always keep white text */
+.theme-light-mode main :is(button, a):is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#181622\]) {
+  color: #ffffff !important;
+}
+
+.theme-light-mode main .border-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) {
   border-color: #6144c2 !important;
 }
 
-.theme-light-mode main .border-\[\#b5a7ff\] {
+.theme-light-mode main .border-\[\#b5a7ff\]:not(.keep-dark):not(.keep-dark *) {
   border-color: #7856ec !important;
 }
 
 /* Card borders */
-.theme-light-mode main .border-white\/10,
-.theme-light-mode main .border-white\/12,
-.theme-light-mode main .border-white\/15,
-.theme-light-mode main .border-\[\#353147\],
-.theme-light-mode main .border-\[\#353145\],
-.theme-light-mode main .border-\[\#3a364b\],
-.theme-light-mode main .border-\[\#332f44\],
-.theme-light-mode main .border-\[\#45414e\],
-.theme-light-mode main .border-\[\#4a4361\] {
+.theme-light-mode main :is(.border-white\/10, .border-white\/12, .border-white\/15, .border-\[\#353147\], .border-\[\#353145\], .border-\[\#3a364b\], .border-\[\#332f44\], .border-\[\#45414e\], .border-\[\#4a4361\]):not(.keep-dark):not(.keep-dark *) {
   border-color: #dedbe8 !important;
 }
 
 /* Cover slide image overlay in light mode */
 .theme-light-mode main .bg-gradient-to-r {
-  background: linear-gradient(to right, #f6f5f9 0%, #f6f5f9f0 60%, #f6f5f980 100%) !important;
+  background: linear-gradient(to right, #f6f5f9 0%, #f6f5f9f2 62%, #f6f5f999 100%) !important;
 }
 
 /* Sommaire modal in light mode */
@@ -224,13 +228,27 @@
   border-color: #dedbe8 !important;
 }
 
-.theme-light-mode [role="dialog"] h2,
-.theme-light-mode [role="dialog"] span,
-.theme-light-mode [role="dialog"] button {
+.theme-light-mode [role="dialog"] .bg-\[\#100f18\],
+.theme-light-mode [role="dialog"] .bg-\[\#1b1928\],
+.theme-light-mode [role="dialog"] .bg-\[\#222030\] {
+  background-color: #f6f5f9 !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+}
+
+.theme-light-mode [role="dialog"] .text-white,
+.theme-light-mode [role="dialog"] .text-\[\#e5e3ee\],
+.theme-light-mode [role="dialog"] h2 {
   color: #181622 !important;
 }
 
-.theme-light-mode [role="dialog"] .text-\[\#b5a7ff\] {
+.theme-light-mode [role="dialog"] .text-\[\#bcbacb\],
+.theme-light-mode [role="dialog"] .text-\[\#9c96ad\] {
+  color: #555065 !important;
+}
+
+.theme-light-mode [role="dialog"] .text-\[\#b5a7ff\],
+.theme-light-mode [role="dialog"] .text-\[\#d5ff60\] {
   color: #6144c2 !important;
 }
 

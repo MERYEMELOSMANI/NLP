@@ -26,7 +26,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   compact = false,
 }) => {
   return (
-    <div className="rounded-md border border-[#383447] bg-[#13121b] overflow-hidden text-left">
+    <div className="keep-dark rounded-md border border-[#383447] bg-[#13121b] overflow-hidden text-left shadow-md">
       <div className="flex items-center justify-between px-3.5 py-2 bg-[#1c1a27] border-b border-[#322e42]">
         <div className="flex items-center gap-2">
           <span className="px-1.5 py-0.5 rounded-sm bg-[#d7c9ff] text-[#261b3a] font-mono-code text-[10px] font-bold">

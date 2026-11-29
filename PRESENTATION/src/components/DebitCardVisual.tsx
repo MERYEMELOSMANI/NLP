@@ -28,7 +28,7 @@ export const DebitCardVisual: React.FC<DebitCardVisualProps> = ({
   return (
     <div className="flex flex-col gap-3 select-none">
       <div
-        className={`perspective-1000 w-full ${compact ? 'max-w-[340px]' : 'max-w-[440px]'}`}
+        className={`keep-dark perspective-1000 w-full ${compact ? 'max-w-[340px]' : 'max-w-[440px]'}`}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
