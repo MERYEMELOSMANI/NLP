@@ -5,6 +5,8 @@ import {
   LayoutGrid,
   Maximize2,
   Minimize2,
+  Moon,
+  Sun,
   X,
 } from 'lucide-react';
 import { SLIDES_META } from './data/presentationData';
@@ -33,6 +35,22 @@ export default function App() {
   const [visitedMax, setVisitedMax] = useState<number>(0);
   const [indexOpen, setIndexOpen] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isLightMode, setIsLightMode] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('presentation_theme') === 'light';
+    }
+    return false;
+  });
+
+  const toggleTheme = useCallback(() => {
+    setIsLightMode((prev) => {
+      const next = !prev;
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('presentation_theme', next ? 'light' : 'dark');
+      }
+      return next;
+    });
+  }, []);
 
   const totalSlides = SLIDES_META.length;
   const activeSlide = SLIDES_META[currentIndex];
@@ -119,12 +137,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentIndex, goTo, indexOpen, isFullscreen, toggleFullscreen]);
 
-  const themeBgClass =
-    activeSlide.theme === 'light'
-      ? 'bg-[#f4f3f7] text-[#181622]'
-      : activeSlide.theme === 'lilac'
-      ? 'bg-[#cbb9fb] text-[#1f163c]'
-      : 'bg-[#101018] text-[#f2f1f5]';
+  const themeBgClass = isLightMode
+    ? 'bg-[#f4f3f7] text-[#181622]'
+    : activeSlide.theme === 'light'
+    ? 'bg-[#f4f3f7] text-[#181622]'
+    : activeSlide.theme === 'lilac'
+    ? 'bg-[#cbb9fb] text-[#1f163c]'
+    : 'bg-[#101018] text-[#f2f1f5]';
 
   const renderSlide = () => {
     switch (activeSlide.id) {
@@ -164,6 +183,8 @@ export default function App() {
   return (
     <div
       className={`h-[100dvh] w-full overflow-hidden grid bg-[#0e0e16] ${
+        isLightMode ? 'theme-light-mode' : ''
+      } ${
         isFullscreen
           ? 'grid-rows-[minmax(0,1fr)]'
           : 'grid-rows-[3.25rem_minmax(0,1fr)_3.25rem]'
@@ -243,6 +264,15 @@ export default function App() {
             }`}
           >
             <ChevronRight className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={isLightMode ? 'Passer en mode sombre' : 'Passer en mode clair'}
+            title={isLightMode ? 'Mode sombre' : 'Mode clair'}
+            onClick={toggleTheme}
+            className="w-8 h-8 inline-flex items-center justify-center rounded-sm border border-[#45414e] text-[#e5e3ee] hover:border-[#b5a7ff] transition-colors"
+          >
+            {isLightMode ? <Moon className="w-3.5 h-3.5 text-[#6144c2]" /> : <Sun className="w-3.5 h-3.5 text-[#d5ff60]" />}
           </button>
           <button
             type="button"
@@ -328,6 +358,15 @@ export default function App() {
             }`}
           >
             <ChevronRight className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={isLightMode ? 'Passer en mode sombre' : 'Passer en mode clair'}
+            title={isLightMode ? 'Mode sombre' : 'Mode clair'}
+            onClick={toggleTheme}
+            className="w-8 h-8 inline-flex items-center justify-center rounded-sm border border-[#45414e] text-[#e5e3ee] hover:border-[#b5a7ff] transition-colors"
+          >
+            {isLightMode ? <Moon className="w-3.5 h-3.5 text-[#6144c2]" /> : <Sun className="w-3.5 h-3.5 text-[#d5ff60]" />}
           </button>
           <button
             type="button"

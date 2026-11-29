@@ -47,6 +47,61 @@
   }
 }
 
+/* Light mode overrides */
+.theme-light-mode {
+  --color-obsidian: #f6f5f9;
+  background-color: #f6f5f9 !important;
+  color: #171622 !important;
+}
+
+.theme-light-mode header {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+}
+
+.theme-light-mode header button,
+.theme-light-mode header span {
+  color: #181622 !important;
+}
+
+.theme-light-mode header .text-\[\#e5e3ee\],
+.theme-light-mode header .text-\[\#c9c6d4\] {
+  color: #4b475a !important;
+}
+
+.theme-light-mode footer {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+}
+
+.theme-light-mode footer button {
+  color: #181622 !important;
+  border-color: #c9c5d8 !important;
+}
+
+.theme-light-mode footer button:hover {
+  background-color: #f0edf8 !important;
+  border-color: #6144c2 !important;
+}
+
+.theme-light-mode footer button.bg-\[\#d5ff60\] {
+  background-color: #6144c2 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+.theme-light-mode footer button.bg-\[\#d5ff60\]:hover {
+  background-color: #5035a8 !important;
+  color: #ffffff !important;
+}
+
+.theme-light-mode footer .text-\[\#c6c1d1\],
+.theme-light-mode footer .text-\[\#b5a7ff\] {
+  color: #554f68 !important;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
