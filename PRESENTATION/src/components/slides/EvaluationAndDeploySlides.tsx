@@ -866,9 +866,9 @@ export const GeminiSlide: React.FC<JumpProps> = ({ onJump }) => {
 export const DeploySlide: React.FC<JumpProps> = ({ onJump }) => {
   const stages = [
     { step: '01 · KAGGLE', title: 'Sauvegarde .pkl', stat: 'Modèle + TF-IDF', icon: Database },
-    { step: '02 · VS CODE', title: 'Page app.py', stat: 'Interface simple', icon: Laptop },
+    { step: '02 · VS CODE', title: 'Page React', stat: 'Interface simple', icon: Laptop },
     { step: '03 · GITHUB', title: 'Code en ligne', stat: 'Sans clé secrète', icon: GitBranch },
-    { step: '04 · CLOUD', title: 'Streamlit Live', stat: 'Ouvert à tous', icon: Globe },
+    { step: '04 · CLOUD', title: 'Railway Live', stat: 'Ouvert à tous', icon: Globe },
   ];
 
   return (
@@ -890,7 +890,7 @@ export const DeploySlide: React.FC<JumpProps> = ({ onJump }) => {
 
       <WhatWeDidBanner
         stepLabel="Publication"
-        summary="On sauvegarde le modèle en .pkl, on crée l’interface app.py et on publie sur Streamlit Cloud."
+        summary="On sauvegarde le modèle en .pkl, on crée l’interface React et on déploie sur Railway Cloud."
         theme="light"
       />
 

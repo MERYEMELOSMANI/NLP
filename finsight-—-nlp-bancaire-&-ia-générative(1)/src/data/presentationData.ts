@@ -77,7 +77,7 @@ export const PLAN_STEPS: readonly PlanStep[] = [
   {
     num: '06',
     title: 'Gemini & Mise en ligne',
-    whatWeDid: 'Créer la réponse avec bascule auto et publier sur Streamlit.',
+    whatWeDid: 'Créer la réponse avec bascule auto et déployer sur Railway.',
     targetSlideIndex: 10,
     targetSlideLabel: 'Gemini & Cloud',
     keyStat: 'En ligne',

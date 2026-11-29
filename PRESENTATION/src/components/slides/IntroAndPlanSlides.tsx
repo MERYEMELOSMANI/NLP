@@ -71,7 +71,7 @@ export const CoverSlide: React.FC<JumpProps> = ({ onJump }) => {
                 En ligne
               </span>
               <span className="font-mono-code text-[11px] text-[#bcbacb]">
-                Streamlit + Gemini
+                Railway + Gemini
               </span>
             </div>
           </div>
