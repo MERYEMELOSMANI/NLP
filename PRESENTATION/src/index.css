@@ -47,11 +47,11 @@
   }
 }
 
-/* Light mode overrides */
+/* Light mode comprehensive overrides across whole presentation */
 .theme-light-mode {
   --color-obsidian: #f6f5f9;
   background-color: #f6f5f9 !important;
-  color: #171622 !important;
+  color: #181622 !important;
 }
 
 .theme-light-mode header {
@@ -100,6 +100,138 @@
 .theme-light-mode footer .text-\[\#c6c1d1\],
 .theme-light-mode footer .text-\[\#b5a7ff\] {
   color: #554f68 !important;
+}
+
+/* Slide viewport & main background */
+.theme-light-mode main {
+  background-color: #f6f5f9 !important;
+  color: #181622 !important;
+}
+
+/* Slide container dark backgrounds */
+.theme-light-mode main .bg-\[\#090910\],
+.theme-light-mode main .bg-\[\#101018\],
+.theme-light-mode main .bg-\[\#0e0e16\],
+.theme-light-mode main .bg-\[\#11101a\],
+.theme-light-mode main .bg-\[\#161522\],
+.theme-light-mode main .bg-\[\#171622\],
+.theme-light-mode main .bg-\[\#191724\],
+.theme-light-mode main .bg-\[\#181622\] {
+  background-color: #f6f5f9 !important;
+  color: #181622 !important;
+}
+
+.theme-light-mode main [class*="radial-gradient"] {
+  background: transparent !important;
+}
+
+/* Dark cards & panels convert to crisp clean white with soft border */
+.theme-light-mode main .bg-\[\#151421\],
+.theme-light-mode main .bg-\[\#15141f\],
+.theme-light-mode main .bg-\[\#151420\],
+.theme-light-mode main .bg-\[\#171624\],
+.theme-light-mode main .bg-\[\#1a1826\],
+.theme-light-mode main .bg-\[\#1b1928\],
+.theme-light-mode main .bg-\[\#1c1a29\],
+.theme-light-mode main .bg-\[\#1c1b2c\],
+.theme-light-mode main .bg-\[\#201e2e\],
+.theme-light-mode main .bg-\[\#211e2d\],
+.theme-light-mode main .bg-\[\#242033\],
+.theme-light-mode main .bg-\[\#262235\],
+.theme-light-mode main .bg-\[\#282136\],
+.theme-light-mode main .bg-\[\#2a2738\],
+.theme-light-mode main .bg-\[\#2c273c\],
+.theme-light-mode main .bg-\[\#362c4a\],
+.theme-light-mode main .bg-\[\#11101a\]\/82,
+.theme-light-mode main .bg-\[\#171624\]\/80,
+.theme-light-mode main .bg-\[\#151421\]\/95,
+.theme-light-mode main .bg-\[\#100f18\] {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Text colors in light mode */
+.theme-light-mode main .text-white,
+.theme-light-mode main .text-\[\#f2f1f5\],
+.theme-light-mode main .text-\[\#f3f2f6\],
+.theme-light-mode main .text-\[\#ece9f6\],
+.theme-light-mode main .text-\[\#e5e3ee\] {
+  color: #181622 !important;
+}
+
+.theme-light-mode main .text-\[\#cfcbe0\],
+.theme-light-mode main .text-\[\#bcbacb\],
+.theme-light-mode main .text-\[\#c6c1d1\],
+.theme-light-mode main .text-\[\#c9c6d4\],
+.theme-light-mode main .text-\[\#9c96ad\],
+.theme-light-mode main .text-\[\#7b748b\] {
+  color: #555065 !important;
+}
+
+/* Accent colors in light mode: replace neon acid (#d5ff60) and periwinkle (#b5a7ff) with elegant deep violet */
+.theme-light-mode main .text-\[\#b5a7ff\] {
+  color: #6144c2 !important;
+}
+
+.theme-light-mode main .text-\[\#d5ff60\] {
+  color: #6144c2 !important;
+}
+
+.theme-light-mode main .bg-\[\#d5ff60\] {
+  background-color: #6144c2 !important;
+  color: #ffffff !important;
+}
+
+.theme-light-mode main .bg-\[\#d5ff60\]:hover,
+.theme-light-mode main .hover\:bg-\[\#e2ff8f\]:hover,
+.theme-light-mode main .hover\:bg-\[\#e4ff94\]:hover {
+  background-color: #5035a8 !important;
+  color: #ffffff !important;
+}
+
+.theme-light-mode main .border-\[\#d5ff60\] {
+  border-color: #6144c2 !important;
+}
+
+.theme-light-mode main .border-\[\#b5a7ff\] {
+  border-color: #7856ec !important;
+}
+
+/* Card borders */
+.theme-light-mode main .border-white\/10,
+.theme-light-mode main .border-white\/12,
+.theme-light-mode main .border-white\/15,
+.theme-light-mode main .border-\[\#353147\],
+.theme-light-mode main .border-\[\#353145\],
+.theme-light-mode main .border-\[\#3a364b\],
+.theme-light-mode main .border-\[\#332f44\],
+.theme-light-mode main .border-\[\#45414e\],
+.theme-light-mode main .border-\[\#4a4361\] {
+  border-color: #dedbe8 !important;
+}
+
+/* Cover slide image overlay in light mode */
+.theme-light-mode main .bg-gradient-to-r {
+  background: linear-gradient(to right, #f6f5f9 0%, #f6f5f9f0 60%, #f6f5f980 100%) !important;
+}
+
+/* Sommaire modal in light mode */
+.theme-light-mode [role="dialog"] .bg-\[\#171622\] {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #dedbe8 !important;
+}
+
+.theme-light-mode [role="dialog"] h2,
+.theme-light-mode [role="dialog"] span,
+.theme-light-mode [role="dialog"] button {
+  color: #181622 !important;
+}
+
+.theme-light-mode [role="dialog"] .text-\[\#b5a7ff\] {
+  color: #6144c2 !important;
 }
 
 .tabular-nums {
