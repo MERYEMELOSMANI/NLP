@@ -24,7 +24,7 @@ export const CoverSlide: React.FC<JumpProps> = ({ onJump }) => {
   return (
     <div className="relative min-h-full w-full flex items-center bg-[#090910] overflow-hidden">
       <img
-        src="/assets/cover-card.jpg"
+        src={`${import.meta.env.BASE_URL}assets/cover-card.jpg`}
         alt="Carte bancaire en verre et puce traversée de fibres lumineuses violettes"
         referrerPolicy="no-referrer"
         className="pointer-events-none select-none absolute inset-y-0 right-0 w-full lg:w-[70%] h-full object-cover object-center opacity-50 lg:opacity-75"
@@ -290,7 +290,7 @@ export const ProblemAtmSlide: React.FC<JumpProps> = ({ onJump }) => {
         <div className="xl:col-span-5 rounded-lg border border-[#353145] bg-[#15141f] overflow-hidden flex flex-col justify-between">
           <div className="relative h-48 sm:h-52 overflow-hidden">
             <img
-              src="/assets/atm-violet.jpg"
+              src={`${import.meta.env.BASE_URL}assets/atm-violet.jpg`}
               alt="Carte bancaire insérée dans un distributeur automatique éclairé en violet"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
