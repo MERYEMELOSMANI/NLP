@@ -115,10 +115,16 @@
 .theme-light-mode main .bg-\[\#0e0e16\]:not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#11101a\]:not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#161522\]:not(.keep-dark):not(.keep-dark *),
-.theme-light-mode main .bg-\[\#171622\]:not(.keep-dark):not(.keep-dark *),
+.theme-light-mode main .bg-\[\#171622\]:not(button):not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#191724\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #f6f5f9 !important;
   color: #181622 !important;
+}
+
+.theme-light-mode main button.bg-\[\#171622\]:not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff !important;
+  color: #181622 !important;
+  border-color: #d2cde0 !important;
 }
 
 /* Note: keep button.bg-[#181622] dark with white text (used for active filter tabs), only lighten div.bg-[#181622] */
@@ -140,6 +146,12 @@
   box-shadow: 0 1px 3px rgba(24, 22, 34, 0.06);
 }
 
+/* Active light-pill tab buttons inside dark-turned-white containers (e.g. ConfusionSlide Matrix/Flow, Nombres/% ligne) */
+.theme-light-mode main button:is(.bg-\[\#f2f1f5\], .bg-white):not(.keep-dark):not(.keep-dark *) {
+  background-color: #6144c2 !important;
+  color: #ffffff !important;
+}
+
 /* Dark-tinted highlight boxes -> clean light pastel boxes */
 .theme-light-mode main :is(.bg-\[\#22291b\], .bg-\[\#222b1a\], .bg-\[\#242c1a\], .bg-\[\#1e231a\], .bg-\[\#1f261b\]):not(.keep-dark):not(.keep-dark *) {
   background-color: #f0ecfe !important;
@@ -159,39 +171,43 @@
   border-color: #fda4af !important;
 }
 
-/* Light-colored text on dark surfaces -> dark readable text (excluding keep-dark and solid colored buttons/badges) */
-.theme-light-mode main :is(.text-white, .text-\[\#f2f1f5\], .text-\[\#f3f2f6\], .text-\[\#ece9f6\], .text-\[\#e5e3ee\], .text-\[\#e6e1f5\], .text-\[\#e8e5f4\], .text-\[\#e4ddff\], .text-\[\#ede9f8\], .text-\[\#edeaf6\], .text-\[\#edebf4\], .text-\[\#d4d0e2\], .text-\[\#d8d4e8\], .text-\[\#dbd6eb\], .text-\[\#dcd4f5\], .text-\[\#dcd7eb\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#7856ec\]):not(.bg-\[\#7856ec\] *):not(.bg-\[\#6144c2\]):not(.bg-\[\#6144c2\] *):not(.bg-\[\#452a81\]):not(.bg-\[\#452a81\] *):not(.bg-\[\#181622\]):not(.bg-\[\#181622\] *):not(.bg-\[\#d5ff60\]):not(.bg-\[\#d5ff60\] *):not(.bg-\[\#d97706\]):not(.bg-\[\#d97706\] *) {
+/* Light-colored text on dark surfaces -> dark readable text (excluding keep-dark and all intentionally dark/saturated cards & buttons) */
+.theme-light-mode main :is(.text-white, .text-\[\#f2f1f5\], .text-\[\#f3f2f6\], .text-\[\#ece9f6\], .text-\[\#e5e3ee\], .text-\[\#e6e1f5\], .text-\[\#e6d7ff\], .text-\[\#e8e5f4\], .text-\[\#e4ddff\], .text-\[\#ede9f8\], .text-\[\#edeaf6\], .text-\[\#edebf4\], .text-\[\#d4d0e2\], .text-\[\#d8d4e8\], .text-\[\#dbd6eb\], .text-\[\#dcd4f5\], .text-\[\#dcd7eb\]):not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#483393\], .bg-\[\#2e1e4c\], .bg-\[\#201438\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], .bg-\[\#0D9488\], .bg-\[\#0284C7\], .bg-\[\#d97706\], .bg-\[\#D97706\], .bg-\[\#d5ff60\], button.bg-\[\#181622\])):not(:is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#483393\], .bg-\[\#2e1e4c\], .bg-\[\#201438\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], .bg-\[\#0D9488\], .bg-\[\#0284C7\], .bg-\[\#d97706\], .bg-\[\#D97706\], .bg-\[\#d5ff60\], button.bg-\[\#181622\]) *) {
   color: #181622 !important;
 }
 
-.theme-light-mode main :is(.text-\[\#cfcbe0\], .text-\[\#bcbacb\], .text-\[\#c6c1d1\], .text-\[\#c9c6d4\], .text-\[\#c4bfd2\], .text-\[\#c8c3d6\], .text-\[\#cbc6d8\], .text-\[\#9c96ad\], .text-\[\#9e96b2\], .text-\[\#9e96b8\], .text-\[\#a9a0bf\], .text-\[\#a9a2bc\], .text-\[\#7b748b\], .text-\[\#6d6584\], .text-\[\#6e6782\], .text-\[\#78708d\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#7856ec\] *):not(.bg-\[\#181622\] *):not(.bg-\[\#d5ff60\] *) {
+.theme-light-mode main :is(.text-\[\#cfcbe0\], .text-\[\#bcbacb\], .text-\[\#c6c1d1\], .text-\[\#c9c6d4\], .text-\[\#c4bfd2\], .text-\[\#c8c3d6\], .text-\[\#cbc6d8\], .text-\[\#9c96ad\], .text-\[\#9e96b2\], .text-\[\#9e96b8\], .text-\[\#a9a0bf\], .text-\[\#a9a2bc\], .text-\[\#7b748b\], .text-\[\#6d6584\], .text-\[\#6e6782\], .text-\[\#78708d\]):not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#483393\], .bg-\[\#2e1e4c\], .bg-\[\#201438\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], .bg-\[\#0D9488\], .bg-\[\#0284C7\], .bg-\[\#d5ff60\], button.bg-\[\#181622\]) *) {
   color: #555065 !important;
 }
 
-.theme-light-mode main :is(.text-amber-200, .text-amber-300):not(.keep-dark):not(.keep-dark *) {
+.theme-light-mode main :is(.text-amber-200, .text-amber-300, .text-\[\#fde68a\]):not(.keep-dark):not(.keep-dark *) {
   color: #92400e !important;
+}
+
+.theme-light-mode main .text-\[\#6ee7b7\]:not(.keep-dark):not(.keep-dark *) {
+  color: #065f46 !important;
 }
 
 .theme-light-mode main .text-rose-300:not(.keep-dark):not(.keep-dark *) {
   color: #9f1239 !important;
 }
 
-/* Accent colors in light mode */
-.theme-light-mode main :is(.text-\[\#b5a7ff\], .text-\[\#d5ff60\], .text-\[\#c2a9ff\]):not(.keep-dark):not(.keep-dark *):not(.bg-\[\#181622\]):not(.bg-\[\#181622\] *) {
+/* Accent colors in light mode (exclude dark-purple cards like #2e1e4c where #d5ff60 looks great on dark purple) */
+.theme-light-mode main :is(.text-\[\#b5a7ff\], .text-\[\#d5ff60\], .text-\[\#c2a9ff\]):not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#2e1e4c\], .bg-\[\#201438\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], button.bg-\[\#181622\])):not(:is(.bg-\[\#2e1e4c\], .bg-\[\#201438\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], button.bg-\[\#181622\]) *) {
   color: #6144c2 !important;
 }
 
-/* Solid lime buttons (#d5ff60) -> solid deep violet (#6144c2) with crisp white text */
-.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) {
+/* Solid lime buttons (#d5ff60) -> solid deep violet (#6144c2) with crisp white text (outside dark-purple cards) */
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#2e1e4c\], .bg-\[\#201438\]) *) {
   background-color: #6144c2 !important;
   color: #ffffff !important;
 }
 
-.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) * {
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#2e1e4c\], .bg-\[\#201438\]) *) * {
   color: #ffffff !important;
 }
 
-.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *):hover,
+.theme-light-mode main .bg-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *):not(:is(.bg-\[\#2e1e4c\], .bg-\[\#201438\]) *):hover,
 .theme-light-mode main .hover\:bg-\[\#e2ff8f\]:not(.keep-dark):not(.keep-dark *):hover,
 .theme-light-mode main .hover\:bg-\[\#e4ff94\]:not(.keep-dark):not(.keep-dark *):hover {
   background-color: #5035a8 !important;
@@ -199,8 +215,12 @@
 }
 
 /* Solid dark/purple buttons always keep white text */
-.theme-light-mode main :is(button, a):is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#181622\]) {
+.theme-light-mode main :is(button, a):is(.bg-\[\#7856ec\], .bg-\[\#6144c2\], .bg-\[\#452a81\], .bg-\[\#1f163c\], .bg-\[\#0A1628\], .bg-\[\#0D9488\], .bg-\[\#181622\]) {
   color: #ffffff !important;
+}
+
+.theme-light-mode main .ring-white:not(.keep-dark):not(.keep-dark *) {
+  --tw-ring-color: #6144c2 !important;
 }
 
 .theme-light-mode main .border-\[\#d5ff60\]:not(.keep-dark):not(.keep-dark *) {
