@@ -288,7 +288,7 @@ export const ProblemAtmSlide: React.FC<JumpProps> = ({ onJump }) => {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         <div className="xl:col-span-5 rounded-lg border border-[#353145] bg-[#15141f] overflow-hidden flex flex-col justify-between">
-          <div className="relative h-48 sm:h-52 overflow-hidden">
+          <div className="keep-dark relative h-48 sm:h-52 overflow-hidden">
             <img
               src={`${import.meta.env.BASE_URL}assets/atm-violet.jpg`}
               alt="Carte bancaire insérée dans un distributeur automatique éclairé en violet"
