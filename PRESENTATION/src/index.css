@@ -111,7 +111,6 @@
 
 /* Slide root dark backgrounds (only non-button containers outside keep-dark) */
 .theme-light-mode main .bg-\[\#090910\]:not(.keep-dark):not(.keep-dark *),
-.theme-light-mode main .bg-\[\#0b0a10\]:not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#101018\]:not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#0e0e16\]:not(.keep-dark):not(.keep-dark *),
 .theme-light-mode main .bg-\[\#11101a\]:not(.keep-dark):not(.keep-dark *),
@@ -122,7 +121,7 @@
   color: #181622 !important;
 }
 
-.theme-light-mode main button:is(.bg-\[\#171622\], .bg-\[\#191823\]):not(.keep-dark):not(.keep-dark *) {
+.theme-light-mode main button.bg-\[\#171622\]:not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
   color: #181622 !important;
   border-color: #d2cde0 !important;
@@ -140,7 +139,7 @@
 }
 
 /* Dark cards & panels -> crisp white cards with subtle border */
-.theme-light-mode main :is(.bg-\[\#151421\], .bg-\[\#15141f\], .bg-\[\#151420\], .bg-\[\#171624\], .bg-\[\#191823\], .bg-\[\#1a1826\], .bg-\[\#1b1928\], .bg-\[\#1c1a29\], .bg-\[\#1c1b2c\], .bg-\[\#201e2e\], .bg-\[\#211e2d\], .bg-\[\#242033\], .bg-\[\#262235\], .bg-\[\#282136\], .bg-\[\#2a2738\], .bg-\[\#2a2739\], .bg-\[\#2c273c\], .bg-\[\#362c4a\], .bg-\[\#11101a\]\/82, .bg-\[\#171624\]\/80, .bg-\[\#151421\]\/95, .bg-\[\#100f18\], .bg-\[\#13111c\], .bg-\[\#14131e\], .bg-\[\#141320\]):not(.keep-dark):not(.keep-dark *) {
+.theme-light-mode main :is(.bg-\[\#0b0a10\], .bg-\[\#141320\], .bg-\[\#151421\], .bg-\[\#15141f\], .bg-\[\#151420\], .bg-\[\#171624\], .bg-\[\#191823\], .bg-\[\#1a1826\], .bg-\[\#1b1928\], .bg-\[\#1c1a29\], .bg-\[\#1c1b2c\], .bg-\[\#201e2e\], .bg-\[\#211e2d\], .bg-\[\#242033\], .bg-\[\#262235\], .bg-\[\#282136\], .bg-\[\#2a2738\], .bg-\[\#2a2739\], .bg-\[\#2c273c\], .bg-\[\#362c4a\], .bg-\[\#11101a\]\/82, .bg-\[\#171624\]\/80, .bg-\[\#151421\]\/95, .bg-\[\#100f18\], .bg-\[\#13111c\], .bg-\[\#14131e\]):not(.keep-dark):not(.keep-dark *) {
   background-color: #ffffff !important;
   color: #181622 !important;
   border-color: #dedbe8 !important;
@@ -154,7 +153,7 @@
 }
 
 /* Dark-tinted highlight boxes -> clean light pastel boxes */
-.theme-light-mode main :is(.bg-\[\#21261b\], .bg-\[\#22291b\], .bg-\[\#222b1a\], .bg-\[\#242c1a\], .bg-\[\#28331c\], .bg-\[\#1e231a\], .bg-\[\#1f261b\]):not(.keep-dark):not(.keep-dark *) {
+.theme-light-mode main :is(.bg-\[\#20261b\], .bg-\[\#21261b\], .bg-\[\#22291b\], .bg-\[\#222b1a\], .bg-\[\#242c1a\], .bg-\[\#28331c\], .bg-\[\#1e231a\], .bg-\[\#1f261b\]):not(.keep-dark):not(.keep-dark *) {
   background-color: #f0ecfe !important;
   color: #181622 !important;
   border-color: #c5b6f7 !important;
@@ -240,10 +239,6 @@
 /* Cover slide image overlay in light mode */
 .theme-light-mode main .bg-gradient-to-r {
   background: linear-gradient(to right, #f6f5f9 0%, #f6f5f9f2 62%, #f6f5f999 100%) !important;
-}
-
-.theme-light-mode main .bg-gradient-to-t {
-  background: linear-gradient(to top, #ffffff 0%, #ffffff73 45%, transparent 100%) !important;
 }
 
 /* Sommaire modal in light mode */
