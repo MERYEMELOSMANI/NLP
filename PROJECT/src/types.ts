@@ -7,6 +7,33 @@ export type ProductCategory =
 
 export type TicketPriority = "High" | "Medium" | "Low";
 
+export type AdvisorDecisionStatus = "pending" | "approved" | "escalated" | "revision";
+
+export type ResponseTone = "empathetic" | "formal" | "urgent";
+
+export interface CaseDecisionRecord {
+  status: AdvisorDecisionStatus;
+  overrideDepartment?: ProductCategory;
+  advisorNote?: string;
+  editedReply?: string;
+  updatedAt: string;
+}
+
+export interface RiskFlag {
+  id: string;
+  label: string;
+  severity: "High" | "Elevated";
+}
+
+export interface BatchClassifyResultItem {
+  id: string;
+  narrative: string;
+  predictedProduct?: ProductCategory;
+  topMargin?: number;
+  riskFlags: RiskFlag[];
+  error?: string;
+}
+
 export interface PrescriptiveAnalysis {
   local?: boolean;
   managerSummary: string;

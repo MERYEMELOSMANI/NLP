@@ -11,8 +11,18 @@ import {
   parseGeminiAnalysis,
 } from "./src/utils/geminiApi";
 import { createTextClassifier, type SerializedTextModel } from "./src/utils/svmClassifier";
-import type { ComplaintTicket, KaggleDatasetSummary } from "./src/types";
-import { cleanComplaintText, countWords } from "./src/utils/complaintUtils";
+import type {
+  BatchClassifyResultItem,
+  ComplaintTicket,
+  KaggleDatasetSummary,
+  ProductCategory,
+  ResponseTone,
+} from "./src/types";
+import {
+  cleanComplaintText,
+  countWords,
+  detectRiskFlags,
+} from "./src/utils/complaintUtils";
 
 dotenv.config();
 
@@ -143,11 +153,100 @@ async function startServer() {
     }
   });
 
+  app.post("/api/classify-batch", (req, res) => {
+    const { items } = req.body as {
+      items?: Array<{ id?: unknown; narrative?: unknown }>;
+    };
+    if (!Array.isArray(items) || items.length === 0) {
+      res.status(400).json({ error: "Please provide at least one complaint to classify." });
+      return;
+    }
+    const started = performance.now();
+    const capped = items.slice(0, 200);
+    const validClasses = new Set<string>(kaggleArtifact.model.classes);
+    const results: BatchClassifyResultItem[] = capped.map((entry, idx) => {
+      const id =
+        typeof entry?.id === "string" && entry.id.trim()
+          ? entry.id.trim()
+          : `BATCH-${String(idx + 1).padStart(3, "0")}`;
+      const narrative = typeof entry?.narrative === "string" ? entry.narrative.trim() : "";
+      const riskFlags = detectRiskFlags(narrative);
+      if (!narrative) {
+        return { id, narrative: "", riskFlags, error: "Empty complaint text." };
+      }
+      try {
+        const prediction = classifier.classify(narrative);
+        const sorted = [...prediction.decisionScores].sort((a, b) => b.score - a.score);
+        const topMargin =
+          sorted.length >= 2 ? sorted[0].score - sorted[1].score : sorted[0]?.score ?? 0;
+        const predictedProduct = validClasses.has(prediction.predictedProduct)
+          ? prediction.predictedProduct
+          : undefined;
+        return {
+          id,
+          narrative,
+          predictedProduct,
+          topMargin,
+          riskFlags,
+        };
+      } catch (err: unknown) {
+        return {
+          id,
+          narrative,
+          riskFlags,
+          error: err instanceof Error ? err.message : "Could not classify row.",
+        };
+      }
+    });
+    res.json({
+      modelName: classifier.modelName,
+      totalProcessed: results.length,
+      elapsedMs: Math.max(1, Math.round(performance.now() - started)),
+      results,
+    });
+  });
+
+  app.post("/api/translate", async (req, res) => {
+    try {
+      const { text } = req.body as { text?: unknown };
+      if (typeof text !== "string" || text.trim().length < 5) {
+        res.status(400).json({ error: "Please enter complaint text to translate." });
+        return;
+      }
+      const ai = getGeminiClient();
+      const response = await callGeminiWithRetry(() =>
+        ai.models.generateContent({
+          model: MODEL_NAME,
+          contents: `Translate the following banking customer complaint into clear, natural English for complaint classification. Preserve monetary amounts, dates, or masked digits (XXXX). Return ONLY the English translation without preamble or quotes.\n\nComplaint:\n"""\n${text.trim().slice(0, 2000)}\n"""`,
+          config: {
+            maxOutputTokens: 450,
+          },
+        })
+      );
+      const translatedText = (response.text ?? "").trim();
+      if (!translatedText) {
+        throw new Error("Translation returned an empty response.");
+      }
+      res.json({ translatedText, model: MODEL_NAME });
+    } catch (err: unknown) {
+      console.error("Gemini /api/translate error:", err);
+      const failure = getGeminiApiFailure(err);
+      res.status(failure.status).json({ error: failure.message });
+    }
+  });
+
   app.post("/api/analyze", async (req, res) => {
     try {
-      const { narrative, language = "fr" } = req.body as {
+      const {
+        narrative,
+        language = "fr",
+        tone = "empathetic",
+        departmentOverride,
+      } = req.body as {
         narrative?: string;
         language?: "fr" | "en";
+        tone?: ResponseTone;
+        departmentOverride?: ProductCategory;
       };
 
       if (!narrative || typeof narrative !== "string" || narrative.trim().length < 15) {
@@ -165,9 +264,21 @@ async function startServer() {
       }
 
       const prediction = classifier.classify(narrative);
-      const predictedDepartment = prediction.predictedProduct;
+      const validOverride =
+        typeof departmentOverride === "string" &&
+        (kaggleArtifact.model.classes as string[]).includes(departmentOverride)
+          ? departmentOverride
+          : undefined;
+      const predictedDepartment = validOverride ?? prediction.predictedProduct;
 
       const ai = getGeminiClient();
+
+      const toneDirective =
+        tone === "formal"
+          ? "Adopt a formal, regulatory-compliant banking tone emphasizing verification and policy clarity."
+          : tone === "urgent"
+            ? "Adopt an urgent escalation tone acknowledging immediate priority handling and senior review."
+            : "Adopt a warm, empathetic, customer-first banking advisor tone.";
 
       const langDirective =
         language === "fr"
@@ -175,16 +286,17 @@ async function startServer() {
           : "Write managerSummary, rootCause, urgencyJustification, recommendedAction, and empathicResponse in clear, professional English.";
 
       const systemInstruction = `You are a senior banking customer operations & regulatory compliance AI assistant (CFPB complaint triage).
-A consumer complaint narrative has already been routed by the trained Kaggle text classifier into the department: "${predictedDepartment}".
+A consumer complaint narrative has been assigned to the banking department: "${predictedDepartment}".
 Analyze the raw consumer complaint narrative and produce structured prescriptive guidance for the banking operations team.
 ${langDirective}
+${toneDirective}
 Keep managerSummary to at most 2 concise sentences, rootCause to 1 precise sentence, urgencyJustification to 1 concise sentence, and recommendedAction to a short actionable escalation directive (max 10 words).
 Return only one JSON object with exactly these string keys: managerSummary, rootCause, urgencyLevel (High, Medium, or Low), urgencyJustification, recommendedAction, empathicResponse. Do not include markdown fences or additional text.`;
 
       const response = await callGeminiWithRetry(() =>
         ai.models.generateContent({
           model: MODEL_NAME,
-          contents: `Predicted NLP Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 2000)}\n"""`,
+          contents: `Assigned Banking Department: ${predictedDepartment}\n\nComplaint narrative:\n"""\n${narrative.trim().slice(0, 2000)}\n"""`,
           config: {
             systemInstruction,
             maxOutputTokens: 400,
